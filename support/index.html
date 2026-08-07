@@ -96,7 +96,12 @@
 
       <input type="hidden" name="_subject" value="Marsa Themes - new support request">
       <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
+      <!--
+        Do NOT add _captcha=false here. FormSubmit's docs state the
+        autoresponder does not work when reCAPTCHA is disabled, and _next
+        behaves inconsistently too. The captcha step is the price of having
+        an auto-reply, which the Theme Store requires.
+      -->
       <input type="hidden" name="_next" value="https://marsathemes.github.io/marsathemes/support/?sent=1">
       <input type="hidden" name="_autoresponse" value="Thanks for contacting Marsa Themes. We have received your support request and will reply within 24-48 hours. If it is urgent, just reply to this email and it will reach us directly.">
 
