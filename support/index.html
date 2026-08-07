@@ -42,6 +42,11 @@
     background:var(--surface); border:1px solid var(--border); border-radius:.5rem;
   }
   .hp{position:absolute; left:-9999px}
+  .sent{
+    margin-bottom:2rem; padding:1rem 1.25rem; border-radius:.5rem;
+    background:var(--surface); border:1px solid var(--accent); color:var(--fg);
+  }
+  .sent[hidden]{display:none}
   @media (prefers-color-scheme:dark){
     :root{--bg:#1A100B; --fg:#F5EFE8; --muted:#A79C90; --border:#3A2A20; --surface:#241811}
     input[type=text],input[type=email],input[type=url],textarea{background:#2A1C14; color:var(--fg)}
@@ -51,12 +56,17 @@
 <body>
 <div class="wrap">
 
+  <div id="sent" class="sent" hidden>
+    <strong>Thanks — your request has been sent.</strong><br>
+    We've emailed you a confirmation and will reply within 24–48 hours.
+  </div>
+
   <h1>Theme support</h1>
   <p class="lede">
     Tell us what's happening and we'll get back to you within 24–48 hours.
     Include your store URL so we can look at the theme directly.
   </p>
-  <form action="https://formsubmit.co/el/MarsaTheme"
+  <form action="https://formsubmit.co/el/tuwasi"
         method="POST"
         enctype="multipart/form-data">
 
@@ -64,6 +74,7 @@
     <input type="hidden" name="_subject" value="Marsa Themes — new support request">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://marsathemes.github.io/marsathemes/support/?sent=1">
     <input type="hidden" name="_autoresponse"
            value="Thanks for contacting Marsa Themes. We've received your support request and will reply within 24-48 hours. If it's urgent, just reply to this email and it will reach us directly.">
     <!-- spam trap: bots fill this in, humans never see it -->
@@ -113,5 +124,12 @@
   </p>
 
 </div>
+<script>
+  // FormSubmit redirects back here with ?sent=1 after a successful send.
+  if (new URLSearchParams(location.search).has("sent")) {
+    var el = document.getElementById("sent");
+    if (el) { el.hidden = false; el.scrollIntoView({behavior:"smooth"}); }
+  }
+</script>
 </body>
 </html>
