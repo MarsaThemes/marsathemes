@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support — Marsa Themes</title>
+  <title>Support - Marsa Themes</title>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #FAFAFA; color: #1a1a1a; line-height: 1.7; }
@@ -37,7 +37,7 @@
     }
     textarea { min-height: 9rem; resize: vertical; }
     select {
-      appearance: none; cursor: pointer; padding-right: 2.5rem;
+      appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 2.5rem;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23666' stroke-width='1.5'%3E%3Cpolyline points='4,6 8,10 12,6'/%3E%3C/svg%3E");
       background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 1rem;
     }
@@ -54,7 +54,8 @@
 
     .footer { border-top: 1px solid #e0e0e0; padding: 2rem; text-align: center; color: #999; font-size: 0.8125rem; margin-top: 4rem; }
 
-    .hp { position: absolute; left: -9999px; }
+    /* Spam trap - must stay off screen but not display:none, or bots skip it */
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
     @media (max-width: 640px) {
       .hero h1 { font-size: 1.75rem; }
@@ -75,25 +76,23 @@
 
   <section class="hero">
     <h1>Support</h1>
-    <p>Tell us what's happening and we'll get back to you within 24&ndash;48 hours.</p>
+    <p>Tell us what is happening and we will get back to you within 24-48 hours.</p>
   </section>
 
   <div id="sent" class="sent" hidden>
-    <strong>Thanks &mdash; your request has been sent.</strong><br>
-    We've emailed you a confirmation and will reply within 24&ndash;48 hours.
+    <strong>Thanks - your request has been sent.</strong><br>
+    We have emailed you a confirmation and will reply within 24-48 hours.
   </div>
 
   <div class="form-wrap">
     <form action="https://formsubmit.co/el/puhume" method="POST" enctype="multipart/form-data">
 
-      <!-- FormSubmit configuration — not visible to the user -->
-      <input type="hidden" name="_subject" value="Marsa Themes — new support request">
+      <input type="hidden" name="_subject" value="Marsa Themes - new support request">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="https://marsathemes.github.io/marsathemes/support/?sent=1">
-      <input type="hidden" name="_autoresponse"
-             value="Thanks for contacting Marsa Themes. We've received your support request and will reply within 24-48 hours. If it's urgent, just reply to this email and it will reach us directly.">
-      <!-- spam trap: bots fill this in, humans never see it -->
+      <input type="hidden" name="_autoresponse" value="Thanks for contacting Marsa Themes. We have received your support request and will reply within 24-48 hours. If it is urgent, just reply to this email and it will reach us directly.">
+
       <input type="text" id="_honey" name="_honey" class="hp" tabindex="-1"
              autocomplete="off" aria-hidden="true" aria-label="Leave this field empty">
 
@@ -116,11 +115,11 @@
         <label for="theme">Theme</label>
         <select id="theme" name="Theme" required>
           <option value="" disabled selected>Select your theme</option>
-          <option value="Steep">Steep &mdash; Coffee &amp; tea</option>
-          <option value="Balm">Balm &mdash; Wellness &amp; skincare</option>
-          <option value="Burrow">Burrow &mdash; Pet brands</option>
-          <option value="Marigold">Marigold &mdash; Baby &amp; kids</option>
-          <option value="Umber">Umber &mdash; Editorial &amp; fashion</option>
+          <option value="Steep">Steep - Coffee &amp; tea</option>
+          <option value="Balm">Balm - Wellness &amp; skincare</option>
+          <option value="Burrow">Burrow - Pet brands</option>
+          <option value="Marigold">Marigold - Baby &amp; kids</option>
+          <option value="Umber">Umber - Editorial &amp; fashion</option>
           <option value="Other">Something else</option>
         </select>
       </div>
@@ -134,7 +133,7 @@
 
       <div class="field">
         <label for="file">Screenshots or files
-          <span class="hint">Optional. Images, PDF, TXT or ZIP, up to 10&nbsp;MB.</span>
+          <span class="hint">Optional. Images, PDF, TXT or ZIP, up to 10 MB.</span>
         </label>
         <input id="file" type="file" name="attachment" accept="image/*,.pdf,.txt,.zip">
       </div>
@@ -143,8 +142,8 @@
     </form>
 
     <p class="note">
-      <strong>Response time.</strong> We reply to every request within 24&ndash;48 hours,
-      Monday to Friday. You'll receive an email confirming we've received this one.
+      <strong>Response time.</strong> We reply to every request within 24-48 hours,
+      Monday to Friday. You will receive an email confirming we have received this one.
     </p>
   </div>
 
@@ -153,7 +152,6 @@
   </footer>
 
   <script>
-    // FormSubmit redirects back here with ?sent=1 after a successful send.
     if (new URLSearchParams(location.search).has('sent')) {
       var el = document.getElementById('sent');
       if (el) { el.hidden = false; el.scrollIntoView({ behavior: 'smooth' }); }
