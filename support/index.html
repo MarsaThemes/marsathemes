@@ -1,77 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Support — Marsa Themes</title>
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #FAFAFA; color: #1a1a1a; line-height: 1.7; }
-    a { color: #1a1a1a; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .header { border-bottom: 1px solid #e0e0e0; padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; max-width: 72rem; margin: 0 auto; }
-    .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1a1a1a; }
-    .nav { display: flex; gap: 2rem; }
-    .nav a { color: #666; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; }
-    .nav a:hover { color: #1a1a1a; text-decoration: none; }
-    .support { max-width: 40rem; margin: 0 auto; padding: 4rem 2rem; }
-    .support h1 { font-size: 2rem; margin-bottom: 1rem; }
-    .support p { color: #555; font-size: 0.9375rem; margin-bottom: 1.5rem; }
-    .support h2 { font-size: 1.25rem; margin-top: 2.5rem; margin-bottom: 0.75rem; }
-    .support ul { padding-left: 1.5rem; color: #555; font-size: 0.9375rem; }
-    .support li { margin-bottom: 0.5rem; }
-    .theme-docs { display: flex; gap: 1rem; margin-top: 1rem; margin-bottom: 1.5rem; }
-    .theme-docs a { display: inline-block; padding: 0.5rem 1.25rem; border: 1px solid #ddd; color: #1a1a1a; font-size: 0.875rem; border-radius: 4px; }
-    .theme-docs a:hover { border-color: #999; text-decoration: none; }
-    .contact-card { background: #f0f0f0; border: 1px solid #e0e0e0; padding: 2rem; margin-top: 2rem; border-radius: 8px; }
-    .contact-card h3 { font-size: 1rem; margin-bottom: 0.75rem; }
-    .contact-card p { margin-bottom: 0.5rem; }
-    .contact-card a.email { font-size: 1rem; color: #1a1a1a; font-weight: 600; }
-    .footer { border-top: 1px solid #e0e0e0; padding: 2rem; text-align: center; color: #999; font-size: 0.8125rem; margin-top: 4rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Marsa Themes</title>
+<style>
+  :root{
+    --bg:#FAF6F1; --fg:#2C1810; --muted:#6E6A64;
+    --border:#E8DDD0; --surface:#F2EBE3; --accent:#9A5A28;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:42rem; margin-inline:auto; padding:3rem 1.25rem 5rem}
+  h1{font-size:2rem; margin:0 0 .5rem; letter-spacing:-.01em}
+  .lede{color:var(--muted); margin:0 0 2.5rem}
+  .field{display:flex; flex-direction:column; gap:.4rem; margin-bottom:1.25rem}
+  label{font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em}
+  .hint{font-size:.8rem; color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0}
+  input[type=text],input[type=email],input[type=url],textarea,input[type=file]{
+    width:100%; padding:.7rem .85rem; font:inherit; font-size:.95rem;
+    color:var(--fg); background:#fff;
+    border:1px solid var(--border); border-radius:.375rem;
+  }
+  input:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--accent); outline-offset:2px; border-color:var(--accent);
+  }
+  textarea{min-height:9rem; resize:vertical}
+  input[type=file]{background:var(--surface); padding:.6rem}
+  button{
+    font:inherit; font-weight:600; font-size:.95rem; cursor:pointer;
+    background:var(--fg); color:var(--bg);
+    border:0; border-radius:.375rem; padding:.85rem 2rem; min-height:2.75rem;
+  }
+  button:hover{background:var(--accent)}
+  .note{
+    margin-top:2.5rem; padding:1rem 1.25rem; font-size:.875rem; color:var(--muted);
+    background:var(--surface); border:1px solid var(--border); border-radius:.5rem;
+  }
+  .hp{position:absolute; left:-9999px}
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#1A100B; --fg:#F5EFE8; --muted:#A79C90; --border:#3A2A20; --surface:#241811}
+    input[type=text],input[type=email],input[type=url],textarea{background:#2A1C14; color:var(--fg)}
+  }
+</style>
 </head>
 <body>
-  <header class="header">
-    <a href="/marsathemes/" class="logo">Marsa Themes</a>
-    <nav class="nav">
-      <a href="/marsathemes/">Home</a>
-      <a href="/marsathemes/support/">Support</a>
-    </nav>
-  </header>
-  <main class="support">
-    <h1>Support</h1>
-    <p>Need help with your Marsa theme? Check the documentation for your theme first:</p>
-    <div class="theme-docs">
-      <a href="/marsathemes/docs/umber/">Umber docs</a>
-      <a href="/marsathemes/docs/burrow/">Burrow docs</a>
-      <a href="/marsathemes/docs/marigold/">Marigold docs</a>
-      <a href="/marsathemes/docs/steep/">Steep docs</a>
-      <a href="/marsathemes/docs/balm/">Balm docs</a>
+<div class="wrap">
+
+  <h1>Theme support</h1>
+  <p class="lede">
+    Tell us what's happening and we'll get back to you within 24–48 hours.
+    Include your store URL so we can look at the theme directly.
+  </p>
+  <form action="https://formsubmit.co/el/MarsaTheme"
+        method="POST"
+        enctype="multipart/form-data">
+
+    <!-- FormSubmit configuration (these are not visible to the user) -->
+    <input type="hidden" name="_subject" value="Marsa Themes — new support request">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_autoresponse"
+           value="Thanks for contacting Marsa Themes. We've received your support request and will reply within 24-48 hours. If it's urgent, just reply to this email and it will reach us directly.">
+    <!-- spam trap: bots fill this in, humans never see it -->
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" type="text" name="Name" required autocomplete="name">
     </div>
 
-    <h2>What We Help With</h2>
-    <ul>
-      <li>Theme installation and setup</li>
-      <li>Configuring theme settings, sections, and blocks</li>
-      <li>Color, typography, and layout customization</li>
-      <li>Bug reports and troubleshooting</li>
-      <li>Guidance on using theme features</li>
-    </ul>
-    <h2>What's Not Covered</h2>
-    <ul>
-      <li>Custom code modifications or third-party app integrations</li>
-      <li>Store setup, shipping, payments, or Shopify account issues (contact <a href="https://help.shopify.com">Shopify Support</a>)</li>
-      <li>Design or development services beyond built-in features</li>
-    </ul>
-    <h2>Response Time</h2>
-    <p>We respond within 24 hours on business days (Monday-Friday).</p>
-    <div class="contact-card">
-      <h3>Get in Touch</h3>
-      <p>Email us at:</p>
-      <a class="email" href="mailto:support@marsathemes.com">support@marsathemes.com</a>
-      <p style="margin-top: 1rem; color: #888; font-size: 0.8125rem;">Please include your store URL and a description of the issue. Screenshots help.</p>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" name="Email" required autocomplete="email">
     </div>
-  </main>
-  <footer class="footer">&copy; 2026 Marsa Themes. All rights reserved.</footer>
+
+    <div class="field">
+      <label for="store">Store URL</label>
+      <input id="store" type="url" name="Store URL" required
+             placeholder="https://your-store.myshopify.com">
+    </div>
+
+    <div class="field">
+      <label for="theme">Which theme</label>
+      <input id="theme" type="text" name="Theme" placeholder="Steep">
+    </div>
+
+    <div class="field">
+      <label for="message">How can we help?
+        <span class="hint">Describe what you expected and what happened instead.</span>
+      </label>
+      <textarea id="message" name="Description" required></textarea>
+    </div>
+
+    <div class="field">
+      <label for="file">Screenshots or files
+        <span class="hint">Optional. Max 10&nbsp;MB.</span>
+      </label>
+      <input id="file" type="file" name="attachment" accept="image/*,.pdf,.txt,.zip">
+    </div>
+
+    <button type="submit">Send request</button>
+  </form>
+
+  <p class="note">
+    We reply to every request within 24–48 hours, Monday to Friday.
+    You'll get an email confirming we received this.
+  </p>
+
+</div>
 </body>
 </html>
