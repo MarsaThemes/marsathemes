@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    FormSubmit ignores _next and redirects to the Referer header instead.
+    Browsers that trim the referrer to the bare origin (Brave, and Safari in
+    some modes) would send the user to marsathemes.github.io, which 404s.
+    Sending the full URL keeps them on this page after submitting.
+  -->
+  <meta name="referrer" content="unsafe-url">
   <title>Support - Marsa Themes</title>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -148,7 +155,7 @@
   </div>
 
   <footer class="footer">
-    &copy; 2026 Marsa Themes. All rights reserved. and Still testin
+    &copy; 2026 Marsa Themes. All rights reserved.
   </footer>
 
   <script>
