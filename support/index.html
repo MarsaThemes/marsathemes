@@ -1,135 +1,164 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support — Marsa Themes</title>
-<style>
-  :root{
-    --bg:#FAF6F1; --fg:#2C1810; --muted:#6E6A64;
-    --border:#E8DDD0; --surface:#F2EBE3; --accent:#9A5A28;
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0; background:var(--bg); color:var(--fg);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    line-height:1.6; -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:42rem; margin-inline:auto; padding:3rem 1.25rem 5rem}
-  h1{font-size:2rem; margin:0 0 .5rem; letter-spacing:-.01em}
-  .lede{color:var(--muted); margin:0 0 2.5rem}
-  .field{display:flex; flex-direction:column; gap:.4rem; margin-bottom:1.25rem}
-  label{font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em}
-  .hint{font-size:.8rem; color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0}
-  input[type=text],input[type=email],input[type=url],textarea,input[type=file]{
-    width:100%; padding:.7rem .85rem; font:inherit; font-size:.95rem;
-    color:var(--fg); background:#fff;
-    border:1px solid var(--border); border-radius:.375rem;
-  }
-  input:focus-visible,textarea:focus-visible{
-    outline:2px solid var(--accent); outline-offset:2px; border-color:var(--accent);
-  }
-  textarea{min-height:9rem; resize:vertical}
-  input[type=file]{background:var(--surface); padding:.6rem}
-  button{
-    font:inherit; font-weight:600; font-size:.95rem; cursor:pointer;
-    background:var(--fg); color:var(--bg);
-    border:0; border-radius:.375rem; padding:.85rem 2rem; min-height:2.75rem;
-  }
-  button:hover{background:var(--accent)}
-  .note{
-    margin-top:2.5rem; padding:1rem 1.25rem; font-size:.875rem; color:var(--muted);
-    background:var(--surface); border:1px solid var(--border); border-radius:.5rem;
-  }
-  .hp{position:absolute; left:-9999px}
-  .sent{
-    margin-bottom:2rem; padding:1rem 1.25rem; border-radius:.5rem;
-    background:var(--surface); border:1px solid var(--accent); color:var(--fg);
-  }
-  .sent[hidden]{display:none}
-  @media (prefers-color-scheme:dark){
-    :root{--bg:#1A100B; --fg:#F5EFE8; --muted:#A79C90; --border:#3A2A20; --surface:#241811}
-    input[type=text],input[type=email],input[type=url],textarea{background:#2A1C14; color:var(--fg)}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Marsa Themes</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #FAFAFA; color: #1a1a1a; line-height: 1.7; }
+    a { color: #1a1a1a; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .header { border-bottom: 1px solid #e0e0e0; padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; max-width: 72rem; margin: 0 auto; }
+    .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1a1a1a; }
+    .nav { display: flex; gap: 2rem; }
+    .nav a { color: #666; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .nav a:hover { color: #1a1a1a; text-decoration: none; }
+
+    .hero { text-align: center; padding: 4rem 2rem 2rem; max-width: 40rem; margin: 0 auto; }
+    .hero h1 { font-size: 2.5rem; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .hero p { color: #666; font-size: 1.125rem; }
+
+    .form-wrap { max-width: 40rem; margin: 0 auto; padding: 2rem 2rem 4rem; }
+
+    .field { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+    label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #1a1a1a; }
+    .hint { display: block; font-size: 0.8125rem; color: #777; font-weight: 400; text-transform: none; letter-spacing: 0; margin-top: 0.25rem; }
+
+    input[type=text], input[type=email], input[type=url], select, textarea, input[type=file] {
+      width: 100%; padding: 0.75rem 0.875rem;
+      font-family: inherit; font-size: 0.9375rem; line-height: 1.5;
+      color: #1a1a1a; background: #fff;
+      border: 1px solid #e0e0e0; border-radius: 4px;
+    }
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #1a1a1a; outline-offset: 2px; border-color: #1a1a1a;
+    }
+    textarea { min-height: 9rem; resize: vertical; }
+    select {
+      appearance: none; cursor: pointer; padding-right: 2.5rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23666' stroke-width='1.5'%3E%3Cpolyline points='4,6 8,10 12,6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 1rem;
+    }
+    input[type=file] { padding: 0.625rem 0.875rem; cursor: pointer; }
+
+    .btn { display: inline-block; padding: 0.75rem 1.75rem; background: #1a1a1a; color: #fff; font-family: inherit; font-weight: 600; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.06em; border: none; border-radius: 4px; cursor: pointer; min-height: 2.75rem; }
+    .btn:hover { background: #333; text-decoration: none; }
+
+    .sent { max-width: 40rem; margin: 2rem auto 0; padding: 1rem 1.25rem; border: 1px solid #1a1a1a; border-radius: 8px; background: #fff; font-size: 0.9375rem; }
+    .sent[hidden] { display: none; }
+
+    .note { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 1px solid #e0e0e0; border-radius: 8px; background: #fff; color: #555; font-size: 0.9375rem; }
+    .note strong { color: #1a1a1a; }
+
+    .footer { border-top: 1px solid #e0e0e0; padding: 2rem; text-align: center; color: #999; font-size: 0.8125rem; margin-top: 4rem; }
+
+    .hp { position: absolute; left: -9999px; }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.75rem; }
+      .nav { gap: 1rem; }
+      .hero, .form-wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
+
+  <header class="header">
+    <a href="/marsathemes/" class="logo">Marsa Themes</a>
+    <nav class="nav">
+      <a href="/marsathemes/">Home</a>
+      <a href="/marsathemes/support/">Support</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Support</h1>
+    <p>Tell us what's happening and we'll get back to you within 24&ndash;48 hours.</p>
+  </section>
 
   <div id="sent" class="sent" hidden>
-    <strong>Thanks — your request has been sent.</strong><br>
-    We've emailed you a confirmation and will reply within 24–48 hours.
+    <strong>Thanks &mdash; your request has been sent.</strong><br>
+    We've emailed you a confirmation and will reply within 24&ndash;48 hours.
   </div>
 
-  <h1>Theme support</h1>
-  <p class="lede">
-    Tell us what's happening and we'll get back to you within 24–48 hours.
-    Include your store URL so we can look at the theme directly.
-  </p>
-  <form action="https://formsubmit.co/el/tuwasi"
-        method="POST"
-        enctype="multipart/form-data">
+  <div class="form-wrap">
+    <form action="https://formsubmit.co/el/tuwasi" method="POST" enctype="multipart/form-data">
 
-    <!-- FormSubmit configuration (these are not visible to the user) -->
-    <input type="hidden" name="_subject" value="Marsa Themes — new support request">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="https://marsathemes.github.io/marsathemes/support/?sent=1">
-    <input type="hidden" name="_autoresponse"
-           value="Thanks for contacting Marsa Themes. We've received your support request and will reply within 24-48 hours. If it's urgent, just reply to this email and it will reach us directly.">
-    <!-- spam trap: bots fill this in, humans never see it -->
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <!-- FormSubmit configuration — not visible to the user -->
+      <input type="hidden" name="_subject" value="Marsa Themes — new support request">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://marsathemes.github.io/marsathemes/support/?sent=1">
+      <input type="hidden" name="_autoresponse"
+             value="Thanks for contacting Marsa Themes. We've received your support request and will reply within 24-48 hours. If it's urgent, just reply to this email and it will reach us directly.">
+      <!-- spam trap: bots fill this in, humans never see it -->
+      <input type="text" id="_honey" name="_honey" class="hp" tabindex="-1"
+             autocomplete="off" aria-hidden="true" aria-label="Leave this field empty">
 
-    <div class="field">
-      <label for="name">Your name</label>
-      <input id="name" type="text" name="Name" required autocomplete="name">
-    </div>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" type="text" name="Name" required autocomplete="name">
+      </div>
 
-    <div class="field">
-      <label for="email">Email</label>
-      <input id="email" type="email" name="Email" required autocomplete="email">
-    </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" name="Email" required autocomplete="email">
+      </div>
 
-    <div class="field">
-      <label for="store">Store URL</label>
-      <input id="store" type="url" name="Store URL" required
-             placeholder="https://your-store.myshopify.com">
-    </div>
+      <div class="field">
+        <label for="store">Store URL</label>
+        <input id="store" type="url" name="Store URL" required placeholder="https://your-store.myshopify.com">
+      </div>
 
-    <div class="field">
-      <label for="theme">Which theme</label>
-      <input id="theme" type="text" name="Theme" placeholder="Steep">
-    </div>
+      <div class="field">
+        <label for="theme">Theme</label>
+        <select id="theme" name="Theme" required>
+          <option value="" disabled selected>Select your theme</option>
+          <option value="Steep">Steep &mdash; Coffee &amp; tea</option>
+          <option value="Balm">Balm &mdash; Wellness &amp; skincare</option>
+          <option value="Burrow">Burrow &mdash; Pet brands</option>
+          <option value="Marigold">Marigold &mdash; Baby &amp; kids</option>
+          <option value="Umber">Umber &mdash; Editorial &amp; fashion</option>
+          <option value="Other">Something else</option>
+        </select>
+      </div>
 
-    <div class="field">
-      <label for="message">How can we help?
-        <span class="hint">Describe what you expected and what happened instead.</span>
-      </label>
-      <textarea id="message" name="Description" required></textarea>
-    </div>
+      <div class="field">
+        <label for="message">How can we help?
+          <span class="hint">Describe what you expected and what happened instead.</span>
+        </label>
+        <textarea id="message" name="Description" required></textarea>
+      </div>
 
-    <div class="field">
-      <label for="file">Screenshots or files
-        <span class="hint">Optional. Max 10&nbsp;MB.</span>
-      </label>
-      <input id="file" type="file" name="attachment" accept="image/*,.pdf,.txt,.zip">
-    </div>
+      <div class="field">
+        <label for="file">Screenshots or files
+          <span class="hint">Optional. Images, PDF, TXT or ZIP, up to 10&nbsp;MB.</span>
+        </label>
+        <input id="file" type="file" name="attachment" accept="image/*,.pdf,.txt,.zip">
+      </div>
 
-    <button type="submit">Send request</button>
-  </form>
+      <button type="submit" class="btn">Send request</button>
+    </form>
 
-  <p class="note">
-    We reply to every request within 24–48 hours, Monday to Friday.
-    You'll get an email confirming we received this.
-  </p>
+    <p class="note">
+      <strong>Response time.</strong> We reply to every request within 24&ndash;48 hours,
+      Monday to Friday. You'll receive an email confirming we've received this one.
+    </p>
+  </div>
 
-</div>
-<script>
-  // FormSubmit redirects back here with ?sent=1 after a successful send.
-  if (new URLSearchParams(location.search).has("sent")) {
-    var el = document.getElementById("sent");
-    if (el) { el.hidden = false; el.scrollIntoView({behavior:"smooth"}); }
-  }
-</script>
+  <footer class="footer">
+    &copy; 2026 Marsa Themes. All rights reserved.
+  </footer>
+
+  <script>
+    // FormSubmit redirects back here with ?sent=1 after a successful send.
+    if (new URLSearchParams(location.search).has('sent')) {
+      var el = document.getElementById('sent');
+      if (el) { el.hidden = false; el.scrollIntoView({ behavior: 'smooth' }); }
+    }
+  </script>
+
 </body>
 </html>
