@@ -3,13 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!--
-    FormSubmit ignores _next and redirects to the Referer header instead.
-    Browsers that trim the referrer to the bare origin (Brave, and Safari in
-    some modes) would send the user to marsathemes.github.io, which 404s.
-    Sending the full URL keeps them on this page after submitting.
-  -->
-  <meta name="referrer" content="unsafe-url">
   <title>Support - Marsa Themes</title>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -23,51 +16,54 @@
     .nav a { color: #666; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; }
     .nav a:hover { color: #1a1a1a; text-decoration: none; }
 
-    .hero { text-align: center; padding: 4rem 2rem 2rem; max-width: 40rem; margin: 0 auto; }
+    .hero { text-align: center; padding: 4rem 2rem 1.5rem; max-width: 40rem; margin: 0 auto; }
     .hero h1 { font-size: 2.5rem; letter-spacing: -0.02em; margin-bottom: 1rem; }
     .hero p { color: #666; font-size: 1.125rem; }
 
-    .form-wrap { max-width: 40rem; margin: 0 auto; padding: 2rem 2rem 4rem; }
+    .wrap { max-width: 46rem; margin: 0 auto; padding: 1rem 2rem 4rem; }
 
-    .field { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
-    label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #1a1a1a; }
-    .hint { display: block; font-size: 0.8125rem; color: #777; font-weight: 400; text-transform: none; letter-spacing: 0; margin-top: 0.25rem; }
-
-    input[type=text], input[type=email], input[type=url], select, textarea, input[type=file] {
-      width: 100%; padding: 0.75rem 0.875rem;
-      font-family: inherit; font-size: 0.9375rem; line-height: 1.5;
-      color: #1a1a1a; background: #fff;
-      border: 1px solid #e0e0e0; border-radius: 4px;
+    .signin-note {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+      border: 1px solid #e0e0e0; border-radius: 8px; background: #fff;
+      padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: 0.9375rem; color: #555;
     }
-    input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid #1a1a1a; outline-offset: 2px; border-color: #1a1a1a;
+    .signin-note strong { color: #1a1a1a; }
+    .btn-sm {
+      display: inline-block; padding: 0.6rem 1.25rem; background: #1a1a1a; color: #fff;
+      font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
+      border-radius: 4px; white-space: nowrap; min-height: 2.75rem; line-height: 1.6;
     }
-    textarea { min-height: 9rem; resize: vertical; }
-    select {
-      appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 2.5rem;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23666' stroke-width='1.5'%3E%3Cpolyline points='4,6 8,10 12,6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 1rem;
+    .btn-sm:hover { background: #333; text-decoration: none; }
+    .btn-sm:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 3px; }
+
+    .form-frame {
+      width: 100%; min-height: 1200px; border: 1px solid #e0e0e0;
+      border-radius: 8px; background: #fff; display: block;
     }
-    input[type=file] { padding: 0.625rem 0.875rem; cursor: pointer; }
 
-    .btn { display: inline-block; padding: 0.75rem 1.75rem; background: #1a1a1a; color: #fff; font-family: inherit; font-weight: 600; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.06em; border: none; border-radius: 4px; cursor: pointer; min-height: 2.75rem; }
-    .btn:hover { background: #333; text-decoration: none; }
+    .cards { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+    @media (min-width: 40rem) { .cards { grid-template-columns: 1fr 1fr; } }
 
-    .sent { max-width: 40rem; margin: 2rem auto 0; padding: 1rem 1.25rem; border: 1px solid #1a1a1a; border-radius: 8px; background: #fff; font-size: 0.9375rem; }
-    .sent[hidden] { display: none; }
+    .card { border: 1px solid #e0e0e0; border-radius: 8px; background: #fff; padding: 1.5rem 1.75rem; }
+    .card h2 { font-size: 1rem; margin-bottom: 0.5rem; }
+    .card p, .card li { color: #555; font-size: 0.9375rem; }
+    .card ul { margin: 0; padding-left: 1.1rem; }
+    .card li { margin-bottom: 0.25rem; }
 
-    .note { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 1px solid #e0e0e0; border-radius: 8px; background: #fff; color: #555; font-size: 0.9375rem; }
-    .note strong { color: #1a1a1a; }
+    .policy { border: 1px solid #e0e0e0; border-radius: 8px; background: #fff; padding: 1.5rem 1.75rem; margin-top: 1.5rem; }
+    .policy h2 { font-size: 1rem; margin-bottom: 0.75rem; }
+    .policy dl { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+    @media (min-width: 40rem) { .policy dl { grid-template-columns: 12rem 1fr; } }
+    .policy dt { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #1a1a1a; }
+    .policy dd { color: #555; font-size: 0.9375rem; margin: 0; }
 
     .footer { border-top: 1px solid #e0e0e0; padding: 2rem; text-align: center; color: #999; font-size: 0.8125rem; margin-top: 4rem; }
-
-    /* Spam trap - must stay off screen but not display:none, or bots skip it */
-    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
     @media (max-width: 640px) {
       .hero h1 { font-size: 1.75rem; }
       .nav { gap: 1rem; }
-      .hero, .form-wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .hero, .wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .signin-note { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -83,92 +79,80 @@
 
   <section class="hero">
     <h1>Support</h1>
-    <p>Tell us what is happening and we will get back to you within 24-48 hours.</p>
+    <p>Something not working as expected? Tell us and we will get back to you within one business day.</p>
   </section>
 
-  <div id="sent" class="sent" hidden>
-    <strong>Thanks - your request has been sent.</strong><br>
-    We have emailed you a confirmation and will reply within 24-48 hours.
-  </div>
+  <div class="wrap">
 
-  <div class="form-wrap">
-    <form action="https://formsubmit.co/el/puhume" method="POST" enctype="multipart/form-data">
+    <!--
+      The form is embedded for visitors already signed in to Google. Google
+      refuses to render its sign-in page inside an iframe, so signed-out
+      visitors see an empty frame - the button below is their way through.
+    -->
+    <div class="signin-note">
+      <span>
+        <strong>Sign in to Google to use this form.</strong>
+        That lets you attach screenshots and get an emailed copy of your request.
+        If the form below appears blank, open it in a new tab instead.
+      </span>
+      <a class="btn-sm"
+         href="https://docs.google.com/forms/d/e/1FAIpQLSc5gYvgPstPbQi5E0AY9eSMenkVzjImxUVuShNEnH4N9hqf2g/viewform"
+         target="_blank" rel="noopener">Open in new tab</a>
+    </div>
 
-      <input type="hidden" name="_subject" value="Marsa Themes - new support request">
-      <input type="hidden" name="_template" value="table">
-      <!--
-        Do NOT add _captcha=false here. FormSubmit's docs state the
-        autoresponder does not work when reCAPTCHA is disabled, and _next
-        behaves inconsistently too. The captcha step is the price of having
-        an auto-reply, which the Theme Store requires.
-      -->
-      <input type="hidden" name="_next" value="https://marsathemes.github.io/marsathemes/support/?sent=1">
-      <input type="hidden" name="_autoresponse" value="Thanks for contacting Marsa Themes. We have received your support request and will reply within 24-48 hours. If it is urgent, just reply to this email and it will reach us directly.">
+    <iframe
+      class="form-frame"
+      src="https://docs.google.com/forms/d/e/1FAIpQLSc5gYvgPstPbQi5E0AY9eSMenkVzjImxUVuShNEnH4N9hqf2g/viewform?embedded=true"
+      title="Marsa Themes support form"
+      loading="lazy">Loading the support form...</iframe>
 
-      <input type="text" id="_honey" name="_honey" class="hp" tabindex="-1"
-             autocomplete="off" aria-hidden="true" aria-label="Leave this field empty">
-
-      <div class="field">
-        <label for="name">Your name</label>
-        <input id="name" type="text" name="Name" required autocomplete="name">
+    <div class="cards">
+      <div class="card">
+        <h2>What to include</h2>
+        <ul>
+          <li>Your store URL</li>
+          <li>Which theme you are using</li>
+          <li>What you expected to happen</li>
+          <li>What happened instead</li>
+          <li>A screenshot, if you have one</li>
+        </ul>
       </div>
 
-      <div class="field">
-        <label for="email">Email</label>
-        <input id="email" type="email" name="Email" required autocomplete="email">
+      <div class="card">
+        <h2>Before you write in</h2>
+        <p>
+          Many questions are answered in the theme documentation. Each theme has
+          its own setup guide and FAQ.
+        </p>
+        <p style="margin-top:.75rem"><a href="/marsathemes/"><strong>Browse the documentation</strong></a></p>
       </div>
+    </div>
 
-      <div class="field">
-        <label for="store">Store URL</label>
-        <input id="store" type="url" name="Store URL" required placeholder="https://your-store.myshopify.com">
-      </div>
+    <div class="policy">
+      <h2>Support policy</h2>
+      <dl>
+        <dt>Response time</dt>
+        <dd>Within one business day, Monday to Friday. Two business days at the latest.</dd>
 
-      <div class="field">
-        <label for="theme">Theme</label>
-        <select id="theme" name="Theme" required>
-          <option value="" disabled selected>Select your theme</option>
-          <option value="Steep">Steep - Coffee &amp; tea</option>
-          <option value="Balm">Balm - Wellness &amp; skincare</option>
-          <option value="Burrow">Burrow - Pet brands</option>
-          <option value="Marigold">Marigold - Baby &amp; kids</option>
-          <option value="Umber">Umber - Editorial &amp; fashion</option>
-          <option value="Other">Something else</option>
-        </select>
-      </div>
+        <dt>What is covered</dt>
+        <dd>Theme bugs, setup questions, and help with theme settings and sections.</dd>
 
-      <div class="field">
-        <label for="message">How can we help?
-          <span class="hint">Describe what you expected and what happened instead.</span>
-        </label>
-        <textarea id="message" name="Description" required></textarea>
-      </div>
+        <dt>Critical bugs</dt>
+        <dd>Anything breaking checkout or the storefront is fixed immediately and released as an update.</dd>
 
-      <div class="field">
-        <label for="file">Screenshots or files
-          <span class="hint">Optional. Images, PDF, TXT or ZIP, up to 10 MB.</span>
-        </label>
-        <input id="file" type="file" name="attachment" accept="image/*,.pdf,.txt,.zip">
-      </div>
+        <dt>What is not covered</dt>
+        <dd>Custom code, third-party apps, and design work outside the theme settings.</dd>
 
-      <button type="submit" class="btn">Send request</button>
-    </form>
+        <dt>Confirmation</dt>
+        <dd>You receive an automatic copy of your request by email as soon as it is submitted.</dd>
+      </dl>
+    </div>
 
-    <p class="note">
-      <strong>Response time.</strong> We reply to every request within 24-48 hours,
-      Monday to Friday. You will receive an email confirming we have received this one.
-    </p>
   </div>
 
   <footer class="footer">
     &copy; 2026 Marsa Themes. All rights reserved.
   </footer>
-
-  <script>
-    if (new URLSearchParams(location.search).has('sent')) {
-      var el = document.getElementById('sent');
-      if (el) { el.hidden = false; el.scrollIntoView({ behavior: 'smooth' }); }
-    }
-  </script>
 
 </body>
 </html>
