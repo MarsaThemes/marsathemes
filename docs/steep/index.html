@@ -4,34 +4,315 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Steep Theme Documentation - Marsa Themes</title>
+  <meta name="description" content="Interactive documentation for Steep, an editorial Shopify theme for coffee and tea roasters. Try every component in a live sandbox.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,700;1,700&family=DM+Sans:wght@400;700&family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Inter:wght@400;700&family=Lora:wght@400;700&family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;700&display=swap">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Segoe UI, system-ui, -apple-system, sans-serif; background: #FAF6F1; color: #2C1810; line-height: 1.7; }
-    a { color: #B8723A; text-decoration: none; }
+    :root { --bg:#FAF6F1; --fg:#2C1810; --ac:#9A5A28; --bd:#E8DDD0; --sf:#F2EBE3; --mut:#6B5B4E; --txt:#4A3A2F; --tb:52px; --ease:cubic-bezier(0.16,1,0.3,1); }
+    html { scroll-padding-top: 64px; }
+    body { font-family: Archivo, "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.7; overflow-x: hidden; }
+    a { color: var(--ac); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .header { border-bottom: 1px solid #E8DDD0; padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; max-width: 72rem; margin: 0 auto; }
-    .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.04em; color: #2C1810; }
+    :focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+    /* site chrome (kept from the original page) */
+    .header { border-bottom: 1px solid var(--bd); padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; max-width: 72rem; margin: 0 auto; }
+    .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.04em; color: var(--fg); }
     .nav { display: flex; gap: 2rem; }
-    .nav a { color: #8B7B6B; font-size: 0.875rem; letter-spacing: 0.04em; text-transform: uppercase; }
-    .nav a:hover { color: #2C1810; text-decoration: none; }
-    .docs { max-width: 48rem; margin: 0 auto; padding: 3rem 2rem; }
-    .docs h1 { font-size: 2rem; margin-bottom: 0.5rem; font-family: Georgia, serif; }
-    .docs .subtitle { color: #8B7B6B; font-size: 1rem; margin-bottom: 2rem; }
-    .btn { display: inline-block; margin-bottom: 2rem; padding: 0.875rem 2rem; background: #B8723A; color: #FAF6F1; font-weight: 600; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; border-radius: 6px; }
-    .btn:hover { background: #a5642f; text-decoration: none; }
-    .docs h2 { font-size: 1.375rem; margin-top: 3rem; margin-bottom: 1rem; padding-top: 2rem; border-top: 1px solid #E8DDD0; }
-    .docs h3 { font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #B8723A; }
-    .docs p, .docs li { color: #5A4A3F; font-size: 0.9375rem; margin-bottom: 0.75rem; }
-    .docs ul { padding-left: 1.5rem; margin-bottom: 1rem; }
-    .docs li { margin-bottom: 0.375rem; }
-    .docs code { background: #F2EBE3; padding: 0.125rem 0.375rem; font-size: 0.875rem; border: 1px solid #E8DDD0; border-radius: 4px; }
-    .toc { background: #F2EBE3; border: 1px solid #E8DDD0; padding: 1.5rem 2rem; margin-bottom: 3rem; border-radius: 12px; }
-    .toc h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #8B7B6B; margin-bottom: 0.75rem; }
-    .toc ul { list-style: none; padding: 0; }
-    .toc li { margin-bottom: 0.375rem; }
-    .toc a { color: #5A4A3F; font-size: 0.875rem; }
-    .footer { border-top: 1px solid #E8DDD0; padding: 2rem; text-align: center; color: #8B7B6B; font-size: 0.8125rem; margin-top: 4rem; }
-    @media (max-width: 640px) { .docs h1 { font-size: 1.5rem; } .nav { gap: 1rem; } }
+    .nav a { color: var(--mut); font-size: 0.875rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .nav a:hover { color: var(--fg); text-decoration: none; }
+    .footer { border-top: 1px solid var(--bd); padding: 2rem; text-align: center; color: var(--mut); font-size: 0.8125rem; margin-top: 4rem; }
+
+    /* docs top bar */
+    .topbar { position: sticky; top: 0; z-index: 30; height: var(--tb); display: flex; align-items: center; gap: .75rem; padding: 0 1rem; background: var(--bg); border-bottom: 1px solid var(--bd); border-top: 1px solid var(--bd); }
+    .topbar .ttl { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+    .topbar .ver { color: var(--mut); font-size: .8125rem; font-weight: 400; margin-left: .5rem; }
+    .cbtn { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding: .3rem .8rem; background: var(--sf); border: 1px solid var(--bd); color: var(--fg); font-size: .8125rem; font-weight: 700; letter-spacing: .02em; border-radius: 4px; text-decoration: none; white-space: nowrap; }
+    .cbtn:hover { background: #EBE0D4; text-decoration: none; }
+    .cbtn--pri { background: var(--ac); border-color: var(--ac); color: #FFF; }
+    .cbtn--pri:hover { background: #864D20; }
+    .burger { width: 1.1rem; height: 2px; background: currentColor; position: relative; display: inline-block; }
+    .burger::before, .burger::after { content: ""; position: absolute; left: 0; width: 100%; height: 2px; background: currentColor; }
+    .burger::before { top: -5px; } .burger::after { top: 5px; }
+    .tb-only-wide { display: none; }
+    @media (min-width: 900px) { .tb-only-wide { display: inline-flex; } .hero-tools { display: none !important; } }
+
+    /* shell + sidebar */
+    .shell { display: grid; grid-template-columns: var(--sw, 280px) minmax(0, 1fr); transition: grid-template-columns .3s var(--ease); }
+    body.nav-collapsed .shell { --sw: 0px; }
+    .side { position: sticky; top: var(--tb); align-self: start; height: calc(100vh - var(--tb)); overflow: auto; overflow-x: hidden; border-right: 1px solid var(--bd); background: var(--bg); padding: 1rem .75rem 2rem; }
+    .side[data-open="false"] { visibility: hidden; border-right-color: transparent; }
+    .side h2 { font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); margin: 0 .5rem .75rem; }
+    .side ul { list-style: none; }
+    .grp { margin-bottom: .25rem; }
+    .grp-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .45rem .5rem; background: none; border: 0; text-align: left; font-size: .8125rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
+    .grp-btn.is-current { color: var(--ac); }
+    .grp-btn::after, .sec > summary::after, .sandbox > summary::after { content: ""; flex: none; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .25s var(--ease); margin: 0 .2rem; }
+    .grp-btn[aria-expanded="false"]::after { transform: rotate(-45deg); }
+    .grp-list a { display: block; padding: .3rem .5rem .3rem 1rem; margin-left: .5rem; border-left: 1px solid var(--bd); font-size: .875rem; color: var(--txt); line-height: 1.4; }
+    .grp-list a:hover { color: var(--ac); text-decoration: none; border-left-color: var(--ac); }
+    .grp-list a[aria-current="location"] { color: var(--ac); font-weight: 700; border-left: 2px solid var(--ac); padding-left: calc(1rem - 1px); background: var(--sf); }
+    .grp-list[hidden] { display: none; }
+    .scrim { display: none; }
+    @media (max-width: 899px) {
+      .shell { display: block; }
+      .side { position: fixed; top: 0; left: 0; bottom: 0; width: min(300px, 86vw); height: auto; z-index: 50; transform: translateX(-100%); transition: transform .3s var(--ease), visibility 0s .3s; border-right: 1px solid var(--bd); box-shadow: none; }
+      .side[data-open="true"] { transform: none; transition: transform .3s var(--ease), visibility 0s; box-shadow: 0 0 40px rgba(44,24,16,.25); }
+      body.nav-open .scrim { display: block; position: fixed; inset: 0; background: rgba(44,24,16,.5); z-index: 40; }
+    }
+
+    /* main + sections */
+    .docs { max-width: 80rem; margin: 0 auto; padding: 2rem 1.5rem 1rem; min-width: 0; }
+    .docs h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem); line-height: 1.1; letter-spacing: -.02em; margin-bottom: .5rem; }
+    .subtitle { color: var(--mut); margin-bottom: 1.25rem; }
+    .hero-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+    .btn { display: inline-block; padding: .8rem 1.6rem; background: var(--ac); color: #FFF; font-weight: 700; font-size: .875rem; text-transform: uppercase; letter-spacing: .06em; border-radius: 6px; }
+    .btn:hover { background: #864D20; text-decoration: none; }
+    .tools-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1.5rem; }
+    .sec { border-top: 1px solid var(--bd); }
+    .sec > summary, .sandbox > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .sec > summary::-webkit-details-marker, .sandbox > summary::-webkit-details-marker { display: none; }
+    .sec > summary { padding: 1.1rem 0; }
+    .sec > summary h2 { font-family: Fraunces, Georgia, serif; font-size: 1.4rem; line-height: 1.2; letter-spacing: -.01em; }
+    .sec[open] > summary::after, .sandbox[open] > summary::after { transform: rotate(225deg); }
+    .sec-body { padding: 0 0 1.5rem; }
+    .sec-body > h3 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; color: var(--ac); }
+    .sec-body > p, .sec-body li { color: var(--txt); font-size: .9375rem; margin-bottom: .75rem; }
+    .sec-body > p, .sec-body > ul, .sec-body > .code { max-width: 52rem; }
+    .sec-body ul { padding-left: 1.4rem; margin-bottom: 1rem; }
+    .sec-body li { margin-bottom: .35rem; }
+    code { background: var(--sf); padding: .1rem .35rem; font-size: .85em; border: 1px solid var(--bd); border-radius: 4px; overflow-wrap: anywhere; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: .875rem; margin-bottom: 1rem; display: block; overflow-x: auto; }
+    .tbl th, .tbl td { text-align: left; padding: .4rem .75rem .4rem 0; border-bottom: 1px solid var(--bd); vertical-align: top; }
+    .tbl th { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+    .tbl code { white-space: nowrap; }
+
+    .code { position: relative; background: #2C1810; color: #F2EBE3; border-radius: 6px; margin: .75rem 0 1rem; }
+    .code pre { padding: 2.4rem 1rem 1rem; overflow-x: auto; font: .8125rem/1.55 Consolas, "Courier New", monospace; tab-size: 2; }
+    .code code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; overflow-wrap: normal; }
+    .code .lang { position: absolute; top: .55rem; left: 1rem; font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: #CDB9A5; }
+    .copy { position: absolute; top: .4rem; right: .5rem; min-height: 30px; padding: .15rem .7rem; background: #4A3426; border: 1px solid #6B5140; color: #F2EBE3; font-size: .75rem; border-radius: 4px; }
+    .copy:hover { background: #5B4333; }
+    .code :focus-visible { outline-color: #F2C79B; }
+
+    /* sandbox */
+    .sandbox { border: 1px solid var(--bd); background: var(--sf); margin: 1.25rem 0 0; border-radius: 6px; }
+    .sandbox > summary { padding: .8rem 1rem; font-weight: 700; font-size: .9375rem; }
+    .sandbox > summary span::before { content: "\25B6\00a0"; color: var(--ac); font-size: .7rem; }
+    .sb-wrap { padding: 0 1rem 1rem; }
+    .sb { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1rem; align-items: start; }
+    @media (max-width: 760px) { .sb { grid-template-columns: minmax(0, 1fr); } }
+    .ctl { display: flex; flex-direction: column; gap: .7rem; font-size: .875rem; min-width: 0; }
+    .ctl label, .ctl .lbl { display: flex; flex-direction: column; gap: .2rem; font-weight: 700; font-size: .8125rem; }
+    .ctl label.row, .ctl .row { flex-direction: row; align-items: center; gap: .5rem; font-weight: 400; }
+    .ctl output { font-weight: 400; color: var(--mut); font-variant-numeric: tabular-nums; }
+    .ctl input[type=text], .ctl input[type=number], .ctl select, .ctl textarea { font: inherit; font-weight: 400; padding: .4rem .5rem; border: 1px solid #B9A896; background: #FFF; color: var(--fg); border-radius: 4px; min-width: 0; width: 100%; }
+    .ctl input[type=range] { width: 100%; accent-color: var(--ac); }
+    .ctl input[type=checkbox], .ctl input[type=radio] { width: 1.1rem; height: 1.1rem; accent-color: var(--ac); }
+    .ctl fieldset { border: 0; display: flex; flex-direction: column; gap: .35rem; }
+    .ctl legend { font-weight: 700; font-size: .8125rem; margin-bottom: .2rem; }
+    .ctl .btnrow { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .cp { display: grid; grid-template-columns: 1fr 2.6rem 5.5rem; align-items: center; gap: .4rem; }
+    .cp label { font-weight: 700; font-size: .8125rem; }
+    .cp input[type=color] { width: 2.6rem; height: 2rem; padding: 0; border: 1px solid #B9A896; background: #FFF; }
+    .cp input[type=text] { font: inherit; font-family: Consolas, monospace; font-size: .8125rem; padding: .3rem .4rem; border: 1px solid #B9A896; width: 100%; }
+    .cp input[aria-invalid=true] { border-color: #C0392B; }
+    .vals { margin-top: .75rem; }
+    .vals .code { margin: 0; }
+    .status { font-size: .875rem; color: var(--fg); background: #FFF; border: 1px solid var(--bd); padding: .4rem .6rem; border-radius: 4px; }
+    .contrast { width: 100%; border-collapse: collapse; font-size: .8125rem; margin-top: .75rem; background: #FFF; }
+    .contrast th, .contrast td { padding: .3rem .5rem; border-bottom: 1px solid var(--bd); text-align: left; }
+    .contrast th { font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+    .pass { color: #1D6B36; font-weight: 700; } .fail { color: #A52A1D; font-weight: 700; }
+    .tblwrap { overflow-x: auto; }
+
+    /* ===== preview (scoped tokens; docs chrome never changes) ===== */
+    .pv { --c-bg:#FAF6F1; --c-fg:#2C1810; --c-ac:#9A5A28; --c-bd:#E8DDD0; --c-sf:#F2EBE3; --c-sale:#C0392B; --c-sold:#6E6A64;
+      --f-h: Fraunces, Georgia, "Times New Roman", serif; --f-b: Archivo, "Segoe UI", system-ui, sans-serif; --r-btn: 6px; --r-in: 4px;
+      --trk: -0.03em; --lead: .95; --ease: cubic-bezier(0.16,1,0.3,1);
+      background: var(--c-bg); color: var(--c-fg); font-family: var(--f-b); line-height: 1.55; border: 1px solid #CDBBA8; padding: 1rem; min-width: 0; position: relative; font-size: .9375rem; }
+    .pv a { color: var(--c-ac); }
+    .pv :focus-visible { outline-color: var(--c-ac); }
+    .pv h1, .pv h2, .pv h3, .pv h4 { font-family: var(--f-h); font-weight: 700; letter-spacing: -.015em; line-height: 1.1; color: var(--c-fg); }
+    .pv .disp { letter-spacing: var(--trk); line-height: var(--lead); font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem); }
+    .pv .label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--c-ac); }
+    .pv .muted { opacity: .75; }
+    .pv button, .pv input, .pv select, .pv textarea { font: inherit; color: inherit; }
+    .pv .btn { display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.5rem; font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border: 1px solid transparent; border-radius: var(--r-btn); cursor: pointer; transition: transform .15s var(--ease), box-shadow .15s var(--ease), background .15s; text-decoration: none; min-height: 44px; }
+    .pv .btn--primary { background: var(--c-ac); color: var(--c-bg); border-color: var(--c-ac); }
+    .pv .btn--primary:hover:not(:disabled), .pv .btn--primary.is-hover { background: var(--c-fg); border-color: var(--c-fg); }
+    .pv .btn--secondary { background: transparent; color: var(--c-fg); border-color: var(--c-fg); }
+    .pv .btn:hover:not(:disabled), .pv .btn.is-hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+    .pv .btn:active:not(:disabled), .pv .btn.is-active { transform: translateY(1px) scale(.985); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+    .pv .btn.is-focus { outline: 2px solid var(--c-ac); outline-offset: 2px; }
+    .pv .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .pv input[type=text], .pv input[type=email], .pv input[type=number], .pv textarea { border: 1px solid var(--c-fg); background: var(--c-bg); border-radius: var(--r-in); padding: .55rem .7rem; width: 100%; }
+    .pv .badge { position: absolute; top: .5rem; left: .5rem; padding: .15rem .5rem; font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #FFF; border-radius: 0; z-index: 2; }
+    .pv .badge--sale { background: var(--c-sale); } .pv .badge--sold { background: var(--c-sold); }
+    .pv ul, .pv ol { padding-left: 0; margin: 0; }
+    .pv li { margin: 0; font-size: inherit; color: inherit; }
+    .mini-grid .ph { aspect-ratio: 1; }
+    .pv .rule { border: 0; border-top: 1px solid var(--c-fg); }
+    .pv.nomo *, .pv.nomo *::before, .pv.nomo *::after { transition: none !important; animation: none !important; }
+    /* coffee bag illustration */
+    .ph { position: relative; aspect-ratio: 4 / 5; background: var(--c-sf); overflow: hidden; }
+    .ph > .im { position: absolute; inset: 0; transition: opacity .4s var(--ease); }
+    .bag { position: absolute; left: 50%; top: 52%; width: 46%; aspect-ratio: 3 / 4.2; transform: translate(-50%, -50%); background: linear-gradient(160deg, var(--b1, #7B4A2A), var(--b2, #3B2314)); border-radius: 3px 3px 7px 7px; box-shadow: 0 8px 14px rgba(44,24,16,.25); }
+    .bag::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9%; background: rgba(0,0,0,.25); border-radius: 3px 3px 0 0; }
+    .bag::after { content: ""; position: absolute; left: 14%; right: 14%; top: 32%; height: 34%; background: #F2EBE3; background-image: linear-gradient(#9A5A28 0 0), linear-gradient(#C9B8A6 0 0), linear-gradient(#C9B8A6 0 0); background-size: 60% 9%, 80% 5%, 55% 5%; background-position: 50% 20%, 50% 55%, 50% 78%; background-repeat: no-repeat; }
+    .bag--side { transform: translate(-50%, -50%) rotate(-7deg) scale(.92); --b1: #5B6B4A; --b2: #28321F; }
+    .beans { position: absolute; inset: 0; background: radial-gradient(ellipse 9% 6% at 20% 30%, #4A2C18 60%, transparent 62%), radial-gradient(ellipse 9% 6% at 55% 22%, #3B2314 60%, transparent 62%), radial-gradient(ellipse 9% 6% at 75% 48%, #5B3820 60%, transparent 62%), radial-gradient(ellipse 9% 6% at 35% 62%, #3B2314 60%, transparent 62%), radial-gradient(ellipse 9% 6% at 62% 76%, #4A2C18 60%, transparent 62%), radial-gradient(ellipse 9% 6% at 22% 82%, #5B3820 60%, transparent 62%), #8A6A4C; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    /* colors mini storefront */
+    .mini-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; border-bottom: 1px solid var(--c-bd); padding-bottom: .6rem; margin-bottom: 1rem; font-size: .8125rem; flex-wrap: wrap; }
+    .mini-head b { font-family: var(--f-h); font-size: 1.25rem; letter-spacing: .06em; }
+    .mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }
+    .pc-meta { border-top: 1px solid var(--c-fg); padding-top: .5rem; margin-top: .6rem; }
+    .pc-type { font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--c-fg); opacity: .75; }
+    .pc-row { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+    .pc-title { font-family: var(--f-h); font-weight: 700; font-size: 1.05rem; line-height: 1.2; letter-spacing: -.015em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; }
+    .pc-price { font-size: .875rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .pc-price s { opacity: .7; margin-right: .3rem; } .pc-price .sale { color: var(--c-sale); font-weight: 700; }
+
+    /* product card */
+    .card { position: relative; max-width: 290px; margin: 0 auto; }
+    .card .im2 { opacity: 0; background: var(--c-sf); }
+    .card:hover .im2, .card.force-hover .im2, .card:focus-within .im2 { opacity: 1; }
+    .qb { position: absolute; left: 0; right: 0; bottom: 0; transform: translateY(100%); transition: transform .35s var(--ease); z-index: 3; }
+    .qb .btn { width: 100%; border-radius: 0; }
+    .card:hover .qb, .card.force-hover .qb, .card.touch .qb, .card:focus-within .qb { transform: none; }
+
+    /* header replica */
+    .hd-wrap { position: relative; margin: 0 auto; transition: max-width .3s var(--ease); }
+    .hd-wrap.is-mobile { max-width: 360px; }
+    .hd-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 1rem .5rem; max-height: 5rem; overflow: hidden; transition: max-height .4s var(--ease), padding .4s var(--ease), opacity .3s; }
+    .hd.is-scrolled .hd-top { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; }
+    .hd-mark { font-family: var(--f-h); font-weight: 700; font-size: 1.6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c-fg) !important; text-decoration: none; }
+    .hd-icons { display: flex; gap: .25rem; }
+    .ic { position: relative; min-width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; color: var(--c-fg); }
+    .cnt { position: absolute; top: 2px; right: 0; min-width: 1.1rem; height: 1.1rem; padding: 0 .25rem; border-radius: 99px; background: var(--c-ac); color: var(--c-bg); font-size: .6875rem; font-weight: 700; line-height: 1.1rem; text-align: center; font-variant-numeric: tabular-nums; }
+    .cnt[hidden] { display: none; }
+    .cnt.bump { animation: bump .45s var(--ease); }
+    @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
+    .hd-navwrap { position: relative; border-top: 1px solid var(--c-fg); border-bottom: 1px solid var(--c-fg); }
+    .hd-nav { display: flex; align-items: center; justify-content: center; }
+    .hd-nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .25rem; }
+    .hd-nav a, .hd-nav .mb { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; padding: 0 .9rem; background: none; border: 0; color: var(--c-fg); font-size: .8125rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+    .hd-nav a:hover, .hd-nav .mb:hover, .hd-nav .mb[aria-expanded=true] { color: var(--c-ac); }
+    .mb::after { content: ""; width: .35rem; height: .35rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+    .mb[aria-expanded=true]::after { transform: rotate(225deg); }
+    .hd-burger { display: none !important; }
+    .hd-wrap.is-mobile .hd-burger { display: inline-flex !important; margin-right: auto; }
+    .hd-wrap.is-mobile .hd-nav ul { display: none; }
+    .hd-wrap.is-mobile .hd-nav { justify-content: flex-start; }
+    .mega { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: var(--c-bg); border: 1px solid var(--c-fg); border-top: 0; padding: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 1.25rem; }
+    .mega[hidden], .hd-drawer[hidden] { display: none; }
+    .mega-col h4 { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-family: var(--f-b); margin-bottom: .5rem; border-bottom: 1px solid var(--c-bd); padding-bottom: .3rem; }
+    .mega-col { animation: rise .55s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+    .mega-col ul { list-style: none; } .mega-col a { display: block; padding: .15rem 0; color: var(--c-fg); text-decoration: none; font-size: .875rem; } .mega-col a:hover { color: var(--c-ac); text-decoration: underline; }
+    .mega-feat .ph { aspect-ratio: 4/3; } .mega-feat p { font-size: .75rem; margin-top: .3rem; }
+    .hd-page { min-height: 15rem; padding: 1.25rem .5rem; }
+    .hd-page .ph { max-width: 14rem; }
+    .hd-scrim { position: absolute; inset: 0; background: rgba(44,24,16,.5); z-index: 30; }
+    .hd-scrim[hidden] { display: none; }
+    .hd-drawer { position: absolute; top: 0; bottom: 0; left: 0; width: 82%; background: var(--c-bg); z-index: 31; padding: 1rem; border-right: 1px solid var(--c-fg); animation: slideL .4s var(--ease); overflow: auto; }
+    @keyframes slideL { from { transform: translateX(-100%); } to { transform: none; } }
+    .hd-drawer ul { list-style: none; } .hd-drawer li a { display: block; padding: .6rem 0; border-bottom: 1px solid var(--c-bd); color: var(--c-fg); text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8125rem; }
+    .hd-drawer .ic { margin-left: auto; display: flex; }
+
+    /* cart */
+    .cd-wrap { overflow: hidden; min-height: 32rem; }
+    .shop-list { display: grid; gap: .6rem; margin-top: 1rem; }
+    .shop-item { display: flex; align-items: center; gap: .75rem; border-top: 1px solid var(--c-fg); padding-top: .6rem; }
+    .shop-item .ph { width: 3.6rem; flex: none; } .shop-item .t { flex: 1; min-width: 0; font-family: var(--f-h); font-weight: 700; line-height: 1.2; }
+    .shop-item .btn { min-height: 38px; padding: .4rem .9rem; }
+    .cd { position: absolute; top: 0; right: 0; bottom: 0; width: min(21rem, 100%); background: var(--c-bg); border-left: 1px solid var(--c-fg); z-index: 31; display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: transform .4s var(--ease), visibility 0s .4s; }
+    .cd-wrap.is-open .cd { transform: none; visibility: visible; transition: transform .4s var(--ease), visibility 0s; }
+    .cd-scrim { position: absolute; inset: 0; background: rgba(44,24,16,.5); z-index: 30; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+    .cd-wrap.is-open .cd-scrim { opacity: 1; visibility: visible; transition: opacity .3s; }
+    .cd-head { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1rem; border-bottom: 1px solid var(--c-fg); }
+    .cd-lines { flex: 1; overflow: auto; padding: .5rem 1rem; }
+    .cd-line { display: grid; grid-template-columns: 3rem 1fr auto; gap: .6rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--c-bd); }
+    .cd-line .t { font-family: var(--f-h); font-weight: 700; line-height: 1.2; }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--c-fg); margin-top: .3rem; }
+    .qty button { width: 2rem; height: 2rem; background: none; border: 0; color: var(--c-fg); } .qty span { min-width: 1.6rem; text-align: center; font-variant-numeric: tabular-nums; }
+    .cd-foot { border-top: 1px solid var(--c-fg); padding: .75rem 1rem 1rem; display: grid; gap: .5rem; }
+    .cd-foot .tot { display: flex; justify-content: space-between; font-weight: 700; }
+    .pv .link { background: none; border: 0; color: var(--c-ac); text-decoration: underline; font-size: .8125rem; padding: .25rem; }
+
+    /* popup */
+    .frame { border: 1px solid #B9A896; border-radius: 6px; overflow: hidden; background: #FFF; position: relative; }
+    .frame-bar { display: flex; gap: .4rem; align-items: center; padding: .45rem .6rem; background: #E8DDD0; font-size: .75rem; color: var(--mut); }
+    .frame-bar i { width: .6rem; height: .6rem; border-radius: 50%; background: #B9A896; display: inline-block; }
+    .frame-bar .url { flex: 1; margin-left: .5rem; padding: .1rem .5rem; background: #FFF; border-radius: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pf { height: 17rem; overflow: auto; padding: 1rem; background: var(--c-bg, #FAF6F1); }
+    .pf p, .pf h4 { margin-bottom: .75rem; }
+    .pm { position: absolute; left: 0; right: 0; top: 2rem; bottom: 0; background: rgba(44,24,16,.55); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 5; }
+    .pm[hidden] { display: none; }
+    .pm-box { background: var(--c-bg); border: 1px solid var(--c-fg); padding: 1.25rem; max-width: 20rem; width: 100%; position: relative; animation: rise .5s var(--ease); }
+    .pm .pm-x { position: absolute; top: .3rem; right: .3rem; width: 2.2rem; height: 2.2rem; background: none; border: 0; font-size: 1.4rem; line-height: 1; color: var(--c-fg); }
+    .pm-box h4 { font-size: 1.3rem; margin-bottom: .4rem; padding-right: 2rem; } .pm-box h4:focus { outline: none; }
+
+    /* featured product */
+    .fp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
+    @media (max-width: 560px) { .fp { grid-template-columns: minmax(0, 1fr); } }
+    .fp > div:first-child { max-width: 22rem; width: 100%; }
+    .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: .4rem; }
+    .thumbs button { padding: 0; border: 1px solid var(--c-bd); background: none; position: relative; aspect-ratio: 1; overflow: hidden; }
+    .thumbs button[aria-pressed=true] { border-color: var(--c-fg); outline: 1px solid var(--c-fg); }
+    .thumbs .ph { position: absolute; inset: 0; aspect-ratio: auto; }
+    .pills { display: flex; flex-wrap: wrap; gap: .4rem; border: 0; margin-bottom: .9rem; }
+    .pills legend { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin-bottom: .35rem; }
+    .pills label { position: relative; }
+    .pills input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
+    .pills span { display: inline-block; padding: .45rem .9rem; border: 1px solid var(--c-fg); font-size: .8125rem; border-radius: var(--r-in); }
+    .pills input:checked + span { background: var(--c-fg); color: var(--c-bg); }
+    .pills input:focus-visible + span { outline: 2px solid var(--c-ac); outline-offset: 2px; }
+    .pills input:disabled + span { text-decoration: line-through; opacity: .5; border-style: dashed; }
+    .pills input:disabled { cursor: not-allowed; }
+    .low { color: var(--c-sale); font-size: .875rem; font-weight: 700; min-height: 1.4em; }
+
+    /* filters */
+    .fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .9rem; margin-top: .6rem; }
+    .fgrid .ph { aspect-ratio: 1; }
+    .fcount { font-size: .875rem; border-bottom: 1px solid var(--c-fg); padding-bottom: .4rem; }
+
+    /* flavor */
+    .roast { height: .5rem; background: var(--c-bd); position: relative; margin: .5rem 0 .3rem; }
+    .roast i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #C98B52, #5B3820 70%, #2A170C); transition: width .4s var(--ease); }
+    .notes { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; margin-top: .6rem; }
+    .notes li { border: 1px solid var(--c-fg); padding: .1rem .5rem; font-size: .75rem; }
+    .fcard { max-width: 20rem; margin: 0 auto; border-top: 1px solid var(--c-fg); padding-top: .75rem; }
+    .fcard .ph { aspect-ratio: 16/10; margin-bottom: .75rem; }
+
+    /* brewing */
+    .steps { container-type: inline-size; }
+    .steps ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 1rem; align-items: start; }
+    .steps li { animation: rise .5s var(--ease) both; }
+    .steps .num { display: block; font-family: var(--f-h); font-size: 2.6rem; line-height: 1; letter-spacing: -.03em; border-bottom: 1px solid var(--c-fg); padding-bottom: .3rem; margin-bottom: .5rem; }
+    @container (min-width: 520px) { .steps li { margin-top: calc((var(--n) - var(--i) - 1) * 1.1rem); } }
+    .steprow { display: flex; gap: .4rem; }
+
+    /* origin */
+    .og { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem; align-items: center; }
+    .og.right .og-img { order: 2; }
+    @media (max-width: 560px) { .og { grid-template-columns: minmax(0, 1fr); } .og.right .og-img { order: 0; } }
+    .og-img { position: relative; } .og-img .ph { aspect-ratio: 4/5; } .og .badge { position: static; display: inline-block; margin-bottom: .6rem; background: var(--c-fg); }
+    .og dl { margin: .75rem 0; } .og dl div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--c-bd); padding: .3rem 0; font-size: .875rem; } .og dt { opacity: .75; text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; } .og dd { font-weight: 700; }
+
+    /* motion */
+    .mgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; }
+    .mcard { border-top: 1px solid var(--c-fg); padding-top: .5rem; opacity: 1; transform: none; transition: opacity var(--dur, 700ms) cubic-bezier(0.16,1,0.3,1), transform var(--dur, 700ms) cubic-bezier(0.16,1,0.3,1); transition-delay: calc(var(--i) * var(--stg, 80ms)); }
+    .mcard.pre { opacity: 0; transform: translateY(var(--trv, 24px)); transition: none; }
+    .mcard .ph { aspect-ratio: 1; margin-bottom: .4rem; }
+
+    @media (max-width: 640px) { .header { padding: 1rem; } .nav { gap: 1rem; } .docs { padding: 1.25rem 1rem .5rem; } .sandbox > summary { padding: .7rem .75rem; } .sb-wrap { padding: 0 .75rem .75rem; } .pv { padding: .75rem; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0ms !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
@@ -39,126 +320,1141 @@
     <a href="/marsathemes/" class="logo">Marsa Themes</a>
     <nav class="nav"><a href="/marsathemes/">Home</a><a href="/marsathemes/docs/steep/">Docs</a><a href="/marsathemes/support/">Support</a></nav>
   </header>
-  <main class="docs">
-    <h1>Steep Theme Documentation</h1>
-    <p class="subtitle">Version 1.0.0 &mdash; A warm, artisan theme for coffee &amp; tea roasters</p>
-    <a href="#" class="btn">Buy on Shopify &mdash; $220</a>
-    <div class="toc"><h4>Contents</h4><ul>
-      <li><a href="#getting-started">Getting Started</a></li>
-      <li><a href="#theme-settings">Theme Settings</a></li>
-      <li><a href="#sections">Sections</a></li>
-      <li><a href="#typography">Typography</a></li>
-      <li><a href="#colors">Colors</a></li>
-      <li><a href="#performance">Performance</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul></div>
-    <h2 id="getting-started">Getting Started</h2>
-    <p>After installing Steep from the Shopify Theme Store, go to <strong>Online Store &gt; Customize</strong> to start configuring your store.</p>
-    <p>Steep ships with a warm, earthy palette &mdash; cream backgrounds, espresso text, copper accents, and refined serif headings. All colors, fonts, spacing, and layout options are fully customizable through the theme editor.</p>
-    <h3>First Steps</h3>
-    <ul>
-      <li>Upload your logo in <strong>Header &gt; Logo image</strong></li>
-      <li>Set up your navigation menu in <strong>Header &gt; Menu</strong></li>
-      <li>Add hero images to your homepage slideshow</li>
-      <li>Select a featured collection to display on the homepage</li>
-      <li>Configure the announcement bar with your shipping offer</li>
-      <li>Set up footer blocks (link columns + newsletter signup)</li>
-    </ul>
-    <h2 id="theme-settings">Theme Settings</h2>
-    <p>Access global theme settings via <strong>Customize &gt; Theme settings</strong> (gear icon).</p>
-    <h3>Colors</h3>
-    <p>Steep includes 7 customizable color tokens:</p>
-    <ul>
-      <li><strong>Background</strong> &mdash; Main page background (default: <code>#FAF6F1</code> warm cream)</li>
-      <li><strong>Foreground</strong> &mdash; Body text color (default: <code>#2C1810</code> espresso)</li>
-      <li><strong>Accent</strong> &mdash; Buttons, links, highlights (default: <code>#B8723A</code> copper)</li>
-      <li><strong>Border</strong> &mdash; Dividers and outlines (default: <code>#E8DDD0</code> latte)</li>
-      <li><strong>Surface</strong> &mdash; Card and input backgrounds (default: <code>#F2EBE3</code> parchment)</li>
-      <li><strong>Sale</strong> &mdash; Sale price color (default: <code>#C0392B</code>)</li>
-      <li><strong>Sold out</strong> &mdash; Sold out badge color (default: <code>#8B8680</code>)</li>
-    </ul>
-    <h3>Typography</h3>
-    <ul>
-      <li><strong>Headings:</strong> Playfair Display (editorial serif, weight 700)</li>
-      <li><strong>Body:</strong> Source Sans Pro (clean sans-serif, weight 400)</li>
-    </ul>
-    <p>The type scale uses fluid sizing with <code>clamp()</code> &mdash; text scales smoothly between mobile and desktop.</p>
-    <h3>Layout</h3>
-    <ul>
-      <li><strong>Max page width</strong> &mdash; Default: 90rem</li>
-      <li><strong>Page margin</strong> &mdash; Default: 24px</li>
-      <li><strong>Input corner radius</strong> &mdash; Default: 4px</li>
-      <li><strong>Button corner radius</strong> &mdash; Default: 6px</li>
-    </ul>
-    <h2 id="sections">Sections</h2>
-    <p>Steep includes 22+ sections, all configurable in the theme editor.</p>
-    <h3>Homepage Sections</h3>
-    <ul>
-      <li><strong>Announcement bar</strong> &mdash; Dismissible top bar with custom colors.</li>
-      <li><strong>Slideshow</strong> &mdash; Full-width carousel with overlay text and CTA buttons.</li>
-      <li><strong>Trust badges</strong> &mdash; Icon + text grid for certifications and guarantees.</li>
-      <li><strong>Featured collection</strong> &mdash; Product grid with hover-lift shadows and badges.</li>
-      <li><strong>Image with text</strong> &mdash; Two-column layout with reversible image position.</li>
-      <li><strong>Rich text</strong> &mdash; Centered text block with heading, body, and CTA.</li>
-      <li><strong>Video</strong> &mdash; YouTube or Vimeo embed with optional cover image.</li>
-      <li><strong>Testimonials</strong> &mdash; Quote cards in a responsive grid.</li>
-      <li><strong>Multi-column</strong> &mdash; Image + text columns for features or info.</li>
-      <li><strong>Collapsible content</strong> &mdash; FAQ accordion using native &lt;details&gt;.</li>
-      <li><strong>Logo list</strong> &mdash; Partner/press logos with hover effect.</li>
-      <li><strong>Countdown timer</strong> &mdash; Promotional countdown for launches or sales.</li>
-      <li><strong>Newsletter popup</strong> &mdash; Email capture with configurable delay.</li>
-      <li><strong>Recently viewed</strong> &mdash; Previously browsed products.</li>
-    </ul>
-    <h3>Template Sections</h3>
-    <ul>
-      <li><strong>Product</strong> &mdash; Image gallery, variant swatches, product tabs, image zoom, quantity selector, dynamic checkout, product videos, stock counter.</li>
-      <li><strong>Collection</strong> &mdash; Product grid with sort, filters, pagination, image rollover, quick buy.</li>
-      <li><strong>Cart drawer</strong> &mdash; Slide-out AJAX cart with quantity updates, sticky cart button.</li>
-      <li><strong>Blog</strong> &mdash; Article cards with image, title, date, excerpt.</li>
-      <li><strong>Search</strong> &mdash; Enhanced predictive search with instant results.</li>
-      <li><strong>Password</strong> &mdash; Pre-launch page with newsletter signup.</li>
-      <li><strong>Contact form</strong> &mdash; Built-in contact form.</li>
-      <li><strong>Custom liquid</strong> &mdash; Inject custom Liquid code anywhere.</li>
-    </ul>
-    <h3>Global Components</h3>
-    <ul>
-      <li><strong>Sticky header</strong> &mdash; Frosted glass blur, stays visible on scroll.</li>
-      <li><strong>Mega menu</strong> &mdash; Multi-column dropdown with in-menu promos.</li>
-      <li><strong>Breadcrumbs</strong> &mdash; Automatic breadcrumb navigation.</li>
-      <li><strong>Back-to-top button</strong> &mdash; Smooth scroll to top.</li>
-      <li><strong>Product badges</strong> &mdash; Automatic Sale and Sold Out badges.</li>
-      <li><strong>Image rollover</strong> &mdash; Second image on hover in grids.</li>
-      <li><strong>Quick buy</strong> &mdash; Add to cart from collection pages.</li>
-      <li><strong>Stock counter</strong> &mdash; Low inventory warnings.</li>
-      <li><strong>Back-in-stock alert</strong> &mdash; Email signup for sold-out products.</li>
-      <li><strong>Cross-selling</strong> &mdash; Recommended and complementary products.</li>
-    </ul>
-    <h2 id="typography">Typography</h2>
-    <p>Steep uses a fluid type scale based on CSS <code>clamp()</code>. Playfair Display headings bring an editorial, coffee-house feel that pairs beautifully with Source Sans Pro body text.</p>
-    <h2 id="colors">Colors</h2>
-    <p>Earthy, warm palette inspired by coffee origins &mdash; cream, copper, espresso, and parchment. Every color is customizable.</p>
-    <p>Tip: For a darker roast feel, swap background to <code>#1A1209</code> and foreground to <code>#F2EBE3</code>.</p>
-    <h2 id="performance">Performance</h2>
-    <ul>
-      <li>No third-party JavaScript dependencies</li>
-      <li>Critical CSS loaded with <code>preload</code></li>
-      <li>Lazy loading on all below-fold images</li>
-      <li>Fluid typography &mdash; no JavaScript resize handlers</li>
-      <li>Minimal DOM &mdash; clean, semantic markup</li>
-      <li>CSS-only animations for transitions</li>
-    </ul>
-    <h2 id="faq">FAQ</h2>
-    <h3>Is Steep only for coffee shops?</h3>
-    <p>No. Its warm, artisan aesthetic works for bakeries, specialty food, craft spirits, and any store wanting a premium, earthy feel.</p>
-    <h3>Can I make Steep look darker?</h3>
-    <p>Yes. All colors are customizable via CSS custom properties.</p>
-    <h3>Does Steep work with Shopify Markets?</h3>
-    <p>Yes. Multi-currency and multi-language work out of the box.</p>
-    <h3>Is Steep based on Dawn?</h3>
-    <p>No. Built on the Skeleton base theme &mdash; original code, no Dawn dependencies.</p>
-    <h3>How do I get support?</h3>
-    <p>Visit our <a href="/marsathemes/support/">support page</a>. We respond within 24 hours on business days.</p>
-  </main>
+
+  <div class="topbar" role="toolbar" aria-label="Documentation tools">
+    <button type="button" class="cbtn" id="navToggle" aria-expanded="true" aria-controls="side"><span class="burger" aria-hidden="true"></span><span>Menu</span></button>
+    <div class="ttl">Steep Theme Documentation<span class="ver">v1.0.0</span></div>
+    <a href="#" class="cbtn cbtn--pri tb-only-wide">Buy on Shopify &mdash; $220</a>
+    <button type="button" class="cbtn tb-only-wide" data-act="expand">Expand all</button>
+    <button type="button" class="cbtn tb-only-wide" data-act="collapse">Collapse all</button>
+  </div>
+
+  <div class="shell">
+    <aside class="side" id="side" data-open="true" aria-label="Documentation menu">
+      <h2>On this page</h2>
+      <nav id="sideNav" aria-label="Sections"></nav>
+    </aside>
+
+    <main class="docs" id="top">
+      <h1>Steep Theme Documentation</h1>
+      <p class="subtitle">Version 1.0.0 &mdash; An editorial theme for coffee &amp; tea roasters</p>
+      <div class="hero-tools">
+        <a href="#" class="btn">Buy on Shopify &mdash; $220</a>
+        <button type="button" class="cbtn" data-act="expand">Expand all</button>
+        <button type="button" class="cbtn" data-act="collapse">Collapse all</button>
+      </div>
+      <p style="color:var(--txt);font-size:.9375rem;margin-bottom:1.5rem">Every section below folds away, and each component has a <strong>Try it</strong> sandbox with live controls. The preview areas use their own colors and fonts, so changing them never changes this page.</p>
+
+      <!-- ============ GETTING STARTED ============ -->
+      <details class="sec" id="getting-started" data-group="Getting started" open>
+        <summary><h2>Getting Started</h2></summary>
+        <div class="sec-body">
+          <p>After installing Steep from the Shopify Theme Store, go to <strong>Online Store &gt; Customize</strong> to start configuring your store.</p>
+          <p>Steep ships with a warm, earthy palette &mdash; cream backgrounds, espresso text, copper accents, ruled catalogue-style cards and Fraunces display headings. All colors, fonts, spacing, and layout options are fully customizable through the theme editor.</p>
+          <h3>First Steps</h3>
+          <ul>
+            <li>Upload your logo in <strong>Header &gt; Logo image</strong></li>
+            <li>Set up your navigation menu in <strong>Header &gt; Menu</strong></li>
+            <li>Add hero images to your homepage slideshow</li>
+            <li>Select a featured collection to display on the homepage</li>
+            <li>Configure the announcement bar with your shipping offer</li>
+            <li>Set up footer blocks (link columns + newsletter signup)</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- ============ THEME SETTINGS ============ -->
+      <details class="sec" id="theme-settings" data-group="Theme settings" open>
+        <summary><h2>Theme Settings</h2></summary>
+        <div class="sec-body">
+          <p>Access global theme settings via <strong>Customize &gt; Theme settings</strong> (gear icon). The groups below each have their own section with a sandbox: <a href="#colors">Colors</a>, <a href="#typography">Typography</a>, <a href="#layout">Layout</a> and <a href="#buttons">Buttons</a>.</p>
+          <div class="tblwrap"><table class="tbl"><thead><tr><th>Group</th><th>Setting id</th><th>Default</th></tr></thead><tbody>
+            <tr><td>Colors</td><td><code>color_background</code>, <code>color_foreground</code>, <code>color_accent</code>, <code>color_border</code>, <code>color_surface</code>, <code>color_sale</code>, <code>color_sold_out</code></td><td>7 tokens, see Colors</td></tr>
+            <tr><td>Typography</td><td><code>type_heading_font</code>, <code>type_body_font</code></td><td>Fraunces, Archivo</td></tr>
+            <tr><td>Layout</td><td><code>max_page_width</code>, <code>min_page_margin</code>, <code>input_corner_radius</code>, <code>button_corner_radius</code></td><td>90rem, 24, 4, 6</td></tr>
+          </tbody></table></div>
+        </div>
+      </details>
+
+      <details class="sec" id="layout" data-group="Theme settings" open>
+        <summary><h2>Layout</h2></summary>
+        <div class="sec-body">
+          <ul>
+            <li><strong>Max page width</strong> (<code>max_page_width</code>) &mdash; Default: 90rem</li>
+            <li><strong>Page margin</strong> (<code>min_page_margin</code>) &mdash; Default: 24px</li>
+            <li><strong>Input corner radius</strong> (<code>input_corner_radius</code>) &mdash; Default: 4px</li>
+            <li><strong>Button corner radius</strong> (<code>button_corner_radius</code>) &mdash; Default: 6px. Try it in <a href="#buttons">Buttons</a>.</li>
+          </ul>
+          <div class="code"><span class="lang">CSS</span><button type="button" class="copy">Copy</button><pre><code>:root {
+  --page-width: 90rem;
+  --page-margin: 24px;
+  --style-border-radius-inputs: 4px;
+  --style-border-radius-buttons: 6px;
+}</code></pre></div>
+        </div>
+      </details>
+
+      <!-- ============ COLORS ============ -->
+      <details class="sec" id="colors" data-group="Theme settings" open>
+        <summary><h2>Colors</h2></summary>
+        <div class="sec-body">
+          <p>Earthy, warm palette inspired by coffee origins &mdash; cream, copper, espresso, and parchment. Steep includes 7 customizable color tokens:</p>
+          <ul>
+            <li><strong>Background</strong> &mdash; Main page background (default: <code>#FAF6F1</code> warm cream)</li>
+            <li><strong>Foreground</strong> &mdash; Body text color (default: <code>#2C1810</code> espresso)</li>
+            <li><strong>Accent</strong> &mdash; Buttons, links, highlights (default: <code>#9A5A28</code> copper)</li>
+            <li><strong>Border</strong> &mdash; Dividers and outlines (default: <code>#E8DDD0</code> latte)</li>
+            <li><strong>Surface</strong> &mdash; Card and input backgrounds (default: <code>#F2EBE3</code> parchment)</li>
+            <li><strong>Sale</strong> &mdash; Sale price color (default: <code>#C0392B</code>)</li>
+            <li><strong>Sold out</strong> &mdash; Sold out badge color (default: <code>#6E6A64</code>)</li>
+          </ul>
+          <p>Tip: For a darker roast feel, swap background to <code>#1A1209</code> and foreground to <code>#F2EBE3</code> &mdash; use the Dark roast preset below to see it.</p>
+          <div class="code"><span class="lang">Liquid</span><button type="button" class="copy">Copy</button><pre><code>:root {
+  --color-background: {{ settings.color_background }};
+  --color-foreground: {{ settings.color_foreground }};
+  --color-accent: {{ settings.color_accent }};
+  --color-border: {{ settings.color_border }};
+  --color-surface: {{ settings.color_surface }};
+  --color-sale: {{ settings.color_sale }};
+  --color-sold-out: {{ settings.color_sold_out }};
+  --color-foreground-muted: {{ settings.color_foreground | color_modify: 'alpha', 0.7 }};
+}</code></pre></div>
+          <details class="sandbox" open data-sb="colors">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap">
+              <div class="sb">
+                <div class="ctl">
+                  <div class="btnrow" role="group" aria-label="Presets">
+                    <button type="button" class="cbtn" data-preset="default">Default</button>
+                    <button type="button" class="cbtn" data-preset="dark">Dark roast</button>
+                    <button type="button" class="cbtn" data-preset="matcha">Matcha / tea</button>
+                    <button type="button" class="cbtn" data-preset="default" data-reset>Reset</button>
+                  </div>
+                  <div data-rows style="display:flex;flex-direction:column;gap:.5rem"></div>
+                </div>
+                <div>
+                  <div class="pv" data-pv>
+                    <div class="mini-head"><b>STEEP</b><span>Shop &middot; Journal &middot; Cart (2)</span></div>
+                    <h3 class="disp" style="font-size:clamp(1.6rem,1rem + 2vw,2.4rem)">Roasted slow, steeped well</h3>
+                    <p style="margin:.5rem 0">Small-batch coffee and tea, roasted weekly. <a href="#colors">Read our story</a>.</p>
+                    <p class="muted" style="font-size:.8125rem">Muted text uses the foreground at 70% opacity.</p>
+                    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem"><button type="button" class="btn btn--primary">Add to cart</button><button type="button" class="btn btn--secondary">Learn more</button></div>
+                    <div class="mini-grid">
+                      <div><div class="ph" style="background:var(--c-sf)"><span class="badge badge--sale">Sale</span><div class="bag"></div></div><div class="pc-meta"><div class="pc-row"><span class="pc-title">Guji Natural</span><span class="pc-price"><s>$24.00</s><span class="sale">$19.00</span></span></div></div></div>
+                      <div><div class="ph" style="background:var(--c-sf)"><span class="badge badge--sold">Sold out</span><div class="bag bag--side"></div></div><div class="pc-meta"><div class="pc-row"><span class="pc-title">Huila Washed</span><span class="pc-price">$21.00</span></div></div></div>
+                    </div>
+                    <div style="margin-top:1rem;background:var(--c-sf);border:1px solid var(--c-bd);padding:.75rem"><label for="cs-in" style="font-size:.8125rem">Email (surface + border)</label><input id="cs-in" type="text" placeholder="you@example.com"></div>
+                  </div>
+                </div>
+              </div>
+              <p style="font-size:.8125rem;color:var(--mut);margin-top:.5rem">Sale is used both as price text and as a badge fill under white text. On dark backgrounds the two cannot both reach 4.5:1, so favour the one you use most.</p>
+              <div class="tblwrap"><table class="contrast"><caption class="sr-only">WCAG contrast ratios</caption><thead><tr><th scope="col">Pair</th><th scope="col">Ratio</th><th scope="col">AA (4.5:1)</th></tr></thead><tbody data-contrast></tbody></table></div>
+              <div class="vals"><div class="code"><span class="lang">Theme settings values</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ TYPOGRAPHY ============ -->
+      <details class="sec" id="typography" data-group="Theme settings" open>
+        <summary><h2>Typography</h2></summary>
+        <div class="sec-body">
+          <ul>
+            <li><strong>Headings:</strong> Fraunces (editorial serif, weight 700)</li>
+            <li><strong>Body:</strong> Archivo (clean sans-serif, weight 400, with a bold-italic variant)</li>
+          </ul>
+          <p>Steep uses a fluid type scale based on CSS <code>clamp()</code>. Fraunces headings bring an editorial, coffee-house feel that pairs with Archivo body text. Display headings get negative tracking (<code>-0.03em</code>) and tight leading (<code>0.95</code>); labels are uppercase with <code>0.14em</code> tracking. Fonts are picked with <code>type_heading_font</code> and <code>type_body_font</code>; tracking and leading are theme CSS tokens.</p>
+          <div class="code"><span class="lang">CSS</span><button type="button" class="copy">Copy</button><pre><code>--text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+--text-4xl:  clamp(3.25rem, 1.4rem + 7vw, 8rem);
+--tracking-display: -0.03em;
+--tracking-label: 0.14em;
+--leading-display: 0.95;</code></pre></div>
+          <details class="sandbox" open data-sb="typography">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap"><div class="sb">
+              <div class="ctl">
+                <label>Heading font<select data-k="hf"><option>Fraunces</option><option>Playfair Display</option><option>DM Serif Display</option><option>Lora</option></select></label>
+                <label>Body font<select data-k="bf"><option>Archivo</option><option>Inter</option><option>Source Sans 3</option><option>DM Sans</option></select></label>
+                <label>Heading tracking <output data-o="trk" data-u="em"></output><input type="range" data-k="trk" min="-0.05" max="0.05" step="0.005" value="-0.03"></label>
+                <label>Heading leading <output data-o="lead"></output><input type="range" data-k="lead" min="0.9" max="1.3" step="0.01" value="0.95"></label>
+                <label>Base size <output data-o="size" data-u="px"></output><input type="range" data-k="size" min="14" max="20" step="1" value="16"></label>
+              </div>
+              <div class="pv" data-pv>
+                <p class="label" style="letter-spacing:.14em">Fresh this week</p>
+                <h3 class="disp" data-disp>Roasted slow, steeped well</h3>
+                <h4 style="font-size:1.6rem;margin:.75rem 0 .4rem">A second-level heading</h4>
+                <p data-body>Steep pairs a high-contrast display serif with a clean, slightly wide sans. Body copy stays close to its neighbours in size, while headlines jump hard &mdash; that gap is what reads as editorial.</p>
+              </div>
+            </div>
+            <div class="vals"><div class="code"><span class="lang">Resulting values</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div></div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ BUTTONS ============ -->
+      <details class="sec" id="buttons" data-group="Theme settings" open>
+        <summary><h2>Buttons</h2></summary>
+        <div class="sec-body">
+          <p>Buttons are flat and square-ish: primary (copper fill), secondary (outlined) and a disabled state. Hover lifts 1px, and <strong>pressed sinks 1px and scales to .985</strong>, so the button feels pushed in instead of floating. The corner radius comes from <code>button_corner_radius</code> (default 6).</p>
+          <div class="code"><span class="lang">Liquid</span><button type="button" class="copy">Copy</button><pre><code>&lt;button type="submit" class="btn btn--primary"&gt;{{ 'products.product.add_to_cart' | t }}&lt;/button&gt;
+&lt;a href="{{ routes.all_products_collection_url }}" class="btn btn--secondary"&gt;Shop all&lt;/a&gt;
+
+.btn:active { transform: translateY(1px) scale(0.985); }</code></pre></div>
+          <details class="sandbox" open data-sb="buttons">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap"><div class="sb">
+              <div class="ctl">
+                <label>Corner radius <output data-o="rad" data-u="px"></output><input type="range" data-k="rad" min="0" max="32" step="1" value="6"></label>
+                <label>Force state<select data-k="state"><option value="default">Default</option><option value="hover">Hover</option><option value="active">Pressed</option><option value="focus">Focus</option></select></label>
+                <p style="font-weight:400;color:var(--mut)">Real pressing also works: hold the mouse down on a button.</p>
+              </div>
+              <div class="pv" data-pv>
+                <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center">
+                  <button type="button" class="btn btn--primary" data-b>Primary</button>
+                  <button type="button" class="btn btn--secondary" data-b>Secondary</button>
+                  <button type="button" class="btn btn--primary" disabled>Disabled</button>
+                </div>
+                <p class="muted" style="margin-top:1rem;font-size:.8125rem" data-note>State: default</p>
+              </div>
+            </div>
+            <div class="vals"><div class="code"><span class="lang">Theme settings values</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div></div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ HEADER ============ -->
+      <details class="sec" id="header" data-group="Components" open>
+        <summary><h2>Masthead header &amp; mega menu</h2></summary>
+        <div class="sec-body">
+          <p>The wordmark and icons sit above a ruled navigation strip. On scroll the wordmark row collapses and only the strip stays pinned. Mega menus open with mouse hover, click, touch or the Enter key, close with <kbd>Esc</kbd> or an outside click, and their columns rise in with a small stagger. On mobile the strip shows a hamburger that opens a drawer.</p>
+          <ul>
+            <li><code>logo</code>, <code>logo_max_width</code> (default 40), <code>menu</code> (default <code>main-menu</code>), <code>customer_account_menu</code></li>
+            <li>Mega menu blocks: <code>menu_title</code>, <code>image</code>, <code>caption</code>, <code>link</code></li>
+          </ul>
+          <div class="code"><span class="lang">JSON</span><button type="button" class="copy">Copy</button><pre><code>{
+  "type": "header",
+  "settings": {
+    "logo_max_width": 40,
+    "menu": "main-menu",
+    "customer_account_menu": "customer-account-main-menu"
+  }
+}</code></pre></div>
+          <details class="sandbox" open data-sb="header">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap"><div class="sb">
+              <div class="ctl">
+                <fieldset><legend>Width</legend><label class="row"><input type="radio" name="hd-w" data-k="w" value="desktop" checked> Desktop</label><label class="row"><input type="radio" name="hd-w" data-k="w" value="mobile"> Mobile</label></fieldset>
+                <label class="row"><input type="checkbox" data-k="scroll"> Simulate scroll</label>
+                <label class="row"><input type="checkbox" data-k="feat" checked> Featured image in mega menu</label>
+                <div class="lbl">Cart count <span class="row"><button type="button" class="cbtn" data-cnt="-1" aria-label="Decrease cart count">&minus;</button><output data-cntout>2</output><button type="button" class="cbtn" data-cnt="1" aria-label="Increase cart count">+</button></span></div>
+                <p style="font-weight:400;color:var(--mut)">Hover, click, or press Enter on &ldquo;Shop all&rdquo;. Esc closes.</p>
+              </div>
+              <div class="pv" data-pv style="padding:.5rem">
+                <div class="hd-wrap" data-wrap><div class="hd" data-hd>
+                  <div class="hd-top">
+                    <a href="#header" class="hd-mark">Steep</a>
+                    <div class="hd-icons">
+                      <button type="button" class="ic" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+                      <button type="button" class="ic" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/></svg><span class="cnt" data-cnt-badge>2</span></button>
+                    </div>
+                  </div>
+                  <div class="hd-navwrap" data-navwrap>
+                    <nav class="hd-nav" aria-label="Sample main menu">
+                      <button type="button" class="ic hd-burger" data-burger aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+                      <ul>
+                        <li><a href="#header">Home</a></li>
+                        <li data-mi><button type="button" class="mb" aria-expanded="false" aria-controls="mega-shop">Shop all</button></li>
+                        <li data-mi><button type="button" class="mb" aria-expanded="false" aria-controls="mega-eq">Equipment</button></li>
+                        <li><a href="#header">The Journal</a></li>
+                        <li><a href="#header">About</a></li>
+                      </ul>
+                    </nav>
+                    <div class="mega" id="mega-shop" hidden>
+                      <div class="mega-col" style="--i:0"><h4>Coffee</h4><ul><li><a href="#header">Single origin</a></li><li><a href="#header">Blends</a></li><li><a href="#header">Decaf</a></li></ul></div>
+                      <div class="mega-col" style="--i:1"><h4>Tea</h4><ul><li><a href="#header">Matcha</a></li><li><a href="#header">Black</a></li><li><a href="#header">Herbal</a></li></ul></div>
+                      <div class="mega-col" style="--i:2"><h4>Shop by</h4><ul><li><a href="#header">New arrivals</a></li><li><a href="#header">Best sellers</a></li><li><a href="#header">Gift sets</a></li></ul></div>
+                      <div class="mega-col mega-feat" style="--i:3" data-feat><div class="ph"><div class="bag"></div></div><p>New: Guji Natural</p></div>
+                    </div>
+                    <div class="mega" id="mega-eq" hidden>
+                      <div class="mega-col" style="--i:0"><h4>Brewers</h4><ul><li><a href="#header">Pour over</a></li><li><a href="#header">French press</a></li></ul></div>
+                      <div class="mega-col" style="--i:1"><h4>Grinders</h4><ul><li><a href="#header">Hand</a></li><li><a href="#header">Electric</a></li></ul></div>
+                      <div class="mega-col mega-feat" style="--i:2" data-feat><div class="ph"><div class="bag bag--side"></div></div><p>Editor's pick</p></div>
+                    </div>
+                  </div>
+                  <div class="hd-page"><p class="label">Page content</p><h3 style="margin:.3rem 0 .6rem">Fresh from the roaster</h3><p class="muted">The mega menu overlays this area.</p></div>
+                </div>
+                <div class="hd-scrim" data-scrim hidden></div>
+                <div class="hd-drawer" data-drawer hidden role="dialog" aria-label="Menu"><button type="button" class="ic" data-dclose aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><ul><li><a href="#header">Home</a></li><li><a href="#header">Shop all</a></li><li><a href="#header">Equipment</a></li><li><a href="#header">The Journal</a></li><li><a href="#header">About</a></li></ul></div>
+                </div>
+              </div>
+            </div>
+            <div class="vals"><div class="code"><span class="lang">State</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div></div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ PRODUCT CARD ============ -->
+      <details class="sec" id="product-card" data-group="Components" open>
+        <summary><h2>Product card</h2></summary>
+        <div class="sec-body">
+          <p>Catalogue-style card: a type label above a Fraunces title, the price right-aligned on the same baseline, a ruled top border and square badges. The second photo shows on hover, and the quick-buy bar slides up from the image bottom. On touch screens the bar is always visible. Sold-out products have no quick-buy.</p>
+          <div class="code"><span class="lang">Liquid</span><button type="button" class="copy">Copy</button><pre><code>{%- for product in collection.products -%}
+  {%- render 'product-card', product: product -%}
+{%- endfor -%}
+
+{%- render 'product-card', product: product, class: 'featured-collection__hero-card' -%}</code></pre></div>
+          <details class="sandbox" open data-sb="card">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap"><div class="sb">
+              <div class="ctl">
+                <label class="row"><input type="checkbox" data-k="type" checked> Show product type label</label>
+                <label>Title length<select data-k="title"><option value="short">Short</option><option value="long">Long (2-line clamp)</option></select></label>
+                <label>Price<select data-k="price"><option value="single">Single price</option><option value="from">From price</option><option value="sale">Sale (compare price)</option></select></label>
+                <label>Badge<select data-k="badge"><option value="none">None</option><option value="sale">Sale</option><option value="sold">Sold out</option></select></label>
+                <label class="row"><input type="checkbox" data-k="hover"> Force hover</label>
+                <label class="row"><input type="checkbox" data-k="touch"> Touch device (quick-buy always visible)</label>
+              </div>
+              <div class="pv" data-pv>
+                <article class="card" data-card tabindex="0" aria-label="Sample product card">
+                  <div class="ph"><span class="badge" data-badge hidden></span><div class="im im1"><div class="bag"></div></div><div class="im im2"><div class="bag bag--side"></div></div><div class="qb" data-qb><button type="button" class="btn btn--primary">Quick buy</button></div></div>
+                  <div class="pc-meta"><div class="pc-type" data-type>Single origin</div><div class="pc-row"><span class="pc-title" data-title></span><span class="pc-price" data-price></span></div></div>
+                </article>
+              </div>
+            </div>
+            <div class="vals"><div class="code"><span class="lang">State</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div></div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ CART ============ -->
+      <details class="sec" id="cart" data-group="Components" open>
+        <summary><h2>Cart drawer &amp; count</h2></summary>
+        <div class="sec-body">
+          <p>A slide-out AJAX cart with quantity and remove controls, line options, discounts and an order note. The header count is hidden while the cart is empty, <strong>appears on the first add</strong>, and pops (a quick scale) every time it changes.</p>
+          <div class="code"><span class="lang">JS</span><button type="button" class="copy">Copy</button><pre><code>const badge = document.querySelector('.header__cart-count');
+badge.classList.remove('header__cart-count--bump');
+void badge.offsetWidth;            // restart the animation
+badge.classList.add('header__cart-count--bump');</code></pre></div>
+          <details class="sandbox" open data-sb="cart">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap"><div class="sb">
+              <div class="ctl">
+                <label class="row"><input type="checkbox" data-k="nomo"> Reduce motion</label>
+                <button type="button" class="cbtn" data-cart-reset>Empty cart</button>
+                <p style="font-weight:400;color:var(--mut)">Add products, then open the cart from the header icon. Esc closes the drawer.</p>
+              </div>
+              <div class="pv cd-wrap" data-pv>
+                <div class="mini-head" style="margin-bottom:0"><b>STEEP</b><button type="button" class="ic" data-cart-open aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/></svg><span class="cnt" data-cnt hidden>0</span></button></div>
+                <div class="shop-list" data-shop></div>
+                <p class="sr-only" role="status" data-live></p>
+                <div class="cd-scrim" data-cscrim></div>
+                <div class="cd" data-drawer role="dialog" aria-label="Cart">
+                  <div class="cd-head"><h4>Your cart</h4><button type="button" class="ic" data-cart-close aria-label="Close cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+                  <div class="cd-lines" data-lines></div>
+                  <div class="cd-foot"><label for="cd-note" style="font-size:.8125rem">Order note</label><textarea id="cd-note" type="text" rows="2" placeholder="Gift message, delivery notes"></textarea><div class="tot"><span>Subtotal</span><span data-sub>$0.00</span></div><button type="button" class="btn btn--primary" data-checkout disabled>Checkout</button></div>
+                </div>
+              </div>
+            </div>
+            <div class="vals"><div class="code"><span class="lang">State</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div></div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ FEATURED PRODUCT ============ -->
+      <details class="sec" id="featured-product" data-group="Components" open>
+        <summary><h2>Featured product &amp; variants</h2></summary>
+        <div class="sec-body">
+          <p>One product with a gallery, variant picker and buy buttons. Settings: <code>product</code>, <code>media_position</code> (default <code>left</code>), <code>truncate</code> (default on), <code>show_quantity</code> (default off), <code>show_dynamic_checkout</code> (default on) and a <code>custom_liquid</code> block. Unavailable option combinations are shown struck through and disabled; low stock shows a counter.</p>
+          <div class="code"><span class="lang">JSON</span><button type="button" class="copy">Copy</button><pre><code>{
+  "type": "featured-product",
+  "settings": {
+    "media_position": "left",
+    "truncate": true,
+    "show_quantity": false,
+    "show_dynamic_checkout": true
+  }
+}</code></pre></div>
+          <details class="sandbox" open data-sb="fp">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap"><div class="sb" style="grid-template-columns:minmax(0,1fr)">
+              <div class="pv" data-pv>
+                <div class="fp">
+                  <div><div class="ph" data-main></div><div class="thumbs" data-thumbs></div></div>
+                  <div>
+                    <p class="label">Single origin</p>
+                    <h3 style="font-size:1.8rem;margin:.2rem 0">Guji Natural</h3>
+                    <p style="font-size:1.25rem;margin-bottom:.8rem" data-price>$18.00</p>
+                    <fieldset class="pills" data-size><legend>Size</legend></fieldset>
+                    <fieldset class="pills" data-grind><legend>Grind</legend></fieldset>
+                    <p class="low" data-low role="status"></p>
+                    <button type="button" class="btn btn--primary" data-add style="width:100%">Add to cart</button>
+                    <p class="muted" data-msg role="status" style="font-size:.8125rem;margin-top:.5rem"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="vals"><div class="code"><span class="lang">Selected variant</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div></div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ FILTERS ============ -->
+      <details class="sec" id="filters" data-group="Components" open>
+        <summary><h2>Collection filters</h2></summary>
+        <div class="sec-body">
+          <p>Collections and search pages get faceted filters &mdash; list, price range, boolean and swatches &mdash; plus sorting, pagination, second-image hover and quick buy. Filters are defined in Shopify's <strong>Search &amp; Discovery</strong> app and rendered by the <code>facet-filters</code> snippet.</p>
+          <div class="code"><span class="lang">Liquid</span><button type="button" class="copy">Copy</button><pre><code>{% render 'facet-filters', results: collection, results_url: collection.url %}</code></pre></div>
+          <details class="sandbox" open data-sb="filters">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap"><div class="sb">
+              <div class="ctl">
+                <fieldset><legend>Roast</legend><label class="row"><input type="checkbox" data-k="r" value="Light"> Light</label><label class="row"><input type="checkbox" data-k="r" value="Medium"> Medium</label><label class="row"><input type="checkbox" data-k="r" value="Dark"> Dark</label></fieldset>
+                <label>Max price <output data-o="max" data-p="$"></output><input type="range" data-k="max" min="12" max="40" step="1" value="40"></label>
+                <label class="row"><input type="checkbox" data-k="stock"> In stock only</label>
+                <label>Sort by<select data-k="sort"><option value="feat">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="az">Name, A-Z</option></select></label>
+              </div>
+              <div class="pv" data-pv><p class="fcount" role="status" data-count></p><div class="fgrid" data-grid></div></div>
+            </div>
+            <div class="vals"><div class="code"><span class="lang">Query string</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div></div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ POPUP ============ -->
+      <details class="sec" id="popup" data-group="Components" open>
+        <summary><h2>Promo popup</h2></summary>
+        <div class="sec-body">
+          <p>An optional email popup in the Footer group. The theme <strong>arms it on the visitor's first scroll, click or key press</strong>, then opens it after the delay, once per session. A popup that opens on a plain timer becomes the Largest Contentful Paint element and steals keyboard focus from the page, which hurts both performance and accessibility. Only one popup exists; there is no newsletter popup.</p>
+          <ul><li><code>enabled</code> (default on), <code>delay</code> (1&ndash;30 s, default 5), <code>image</code>, <code>heading</code>, <code>text</code>, <code>placeholder</code>, <code>button_text</code>, <code>disclaimer</code></li></ul>
+          <div class="code"><span class="lang">JS</span><button type="button" class="copy">Copy</button><pre><code>// arm once, on the first real interaction
+['scroll', 'click', 'keydown'].forEach(function (ev) {
+  window.addEventListener(ev, arm, { once: true, passive: true });
+});
+function arm() { setTimeout(open, delay * 1000); }</code></pre></div>
+          <details class="sandbox" open data-sb="popup">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap"><div class="sb">
+              <div class="ctl">
+                <label>Delay <output data-o="delay" data-u="s"></output><input type="range" data-k="delay" min="1" max="10" step="1" value="3"></label>
+                <label>Behaviour<select data-k="mode"><option value="new">Theme behaviour: arms on first scroll/click/key press</option><option value="old">Old behaviour: plain timer on load</option></select></label>
+                <label class="row"><input type="checkbox" data-k="once" checked> Once per session</label>
+                <button type="button" class="cbtn" data-reset>Reset &amp; reload page</button>
+                <p class="status" role="status" data-status></p>
+              </div>
+              <div class="frame">
+                <div class="frame-bar"><i></i><i></i><i></i><span class="url">steep-roasters.example/</span></div>
+                <div class="pv pf" data-pv tabindex="0" role="region" aria-label="Fake page, scroll it" style="border:0">
+                  <h4>Fresh from the roaster</h4>
+                  <p>Scroll, click or press a key in this fake page to start the popup.</p>
+                  <p>Small-batch coffee, roasted weekly in Casablanca. Order by Tuesday for Thursday dispatch.</p>
+                  <p>Single origin lots rotate every month. Tasting notes sit on each bag.</p>
+                  <p>Subscribe and save 10% on every delivery. Skip or pause any time.</p>
+                  <p>Brewing guides for pour over, French press and espresso.</p>
+                  <p>The Journal: stories from the farms we buy from.</p>
+                  <p>End of the fake page.</p>
+                </div>
+                <div class="pv pm" data-modal hidden role="dialog" aria-modal="true" aria-labelledby="pm-h" style="border:0;padding:1rem">
+                  <div class="pm-box"><button type="button" class="pm-x" data-close aria-label="Close popup">&times;</button><h4 id="pm-h" tabindex="-1">Get 10% off your first bag</h4><p style="font-size:.875rem">Join the list for new lots and brewing tips.</p><label for="pm-e" class="sr-only">Email</label><input id="pm-e" type="text" placeholder="Email address" style="margin:.5rem 0"><button type="button" class="btn btn--primary" style="width:100%">Subscribe</button></div>
+                </div>
+              </div>
+            </div>
+            <div class="vals"><div class="code"><span class="lang">Section settings</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div></div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ SECTIONS OVERVIEW ============ -->
+      <details class="sec" id="sections" data-group="Roaster sections" open>
+        <summary><h2>Sections</h2></summary>
+        <div class="sec-body">
+          <p>Steep includes 36 sections, all configurable in the theme editor.</p>
+          <h3>Homepage Sections</h3>
+          <ul>
+            <li><strong>Announcement bar</strong> &mdash; Dismissible top bar with custom colors.</li>
+            <li><strong>Slideshow</strong> &mdash; Full-width carousel with overlay text and CTA buttons.</li>
+            <li><strong>Trust badges</strong> &mdash; Icon + text grid for certifications and guarantees.</li>
+            <li><strong>Featured collection</strong> &mdash; Editorial grid with a large first card, ruled product cards and badges.</li>
+            <li><strong>Featured product</strong> &mdash; One product with gallery, variant picker and buy buttons. Supports app blocks and a Custom Liquid block.</li>
+            <li><strong>Origin story</strong> &mdash; Two uneven columns with a region badge and label-and-value detail rows.</li>
+            <li><strong>Flavor profiles</strong> &mdash; Cards with tasting notes and a roast-level bar.</li>
+            <li><strong>Brewing guide</strong> &mdash; Numbered steps with images.</li>
+            <li><strong>Subscription CTA</strong> &mdash; Full-width banner with perks and a button.</li>
+            <li><strong>Image with text</strong> &mdash; Two-column layout with reversible image position.</li>
+            <li><strong>Rich text</strong> &mdash; Centered text block with heading, body, and CTA.</li>
+            <li><strong>Video</strong> &mdash; YouTube or Vimeo embed with optional cover image.</li>
+            <li><strong>Testimonials</strong> &mdash; Quote cards in a responsive grid.</li>
+            <li><strong>Multi-column</strong> &mdash; Image + text columns for features or info.</li>
+            <li><strong>Collapsible content</strong> &mdash; FAQ accordion using native &lt;details&gt;.</li>
+            <li><strong>Logo list</strong> &mdash; Partner/press logos with hover effect.</li>
+            <li><strong>Promo popup</strong> &mdash; Optional email popup in the Footer group. It opens only after the visitor's first scroll, click or key press, once per session.</li>
+            <li><strong>Recently viewed</strong> &mdash; Previously browsed products.</li>
+          </ul>
+          <h3>Template Sections</h3>
+          <ul>
+            <li><strong>Product</strong> &mdash; Gallery with image, video and 3D media; variant swatches and variant images; tabs; quantity selector; dynamic checkout; stock counter; unit price; local pickup availability; Shop Pay Installments; size guide; gift card recipient form.</li>
+            <li><strong>Collection</strong> &mdash; Product grid with sorting, faceted filters (list, price range, boolean, swatches), pagination, second-image hover and quick buy.</li>
+            <li><strong>Cart drawer</strong> &mdash; Slide-out AJAX cart with quantity and remove controls, line options, discounts, order note and an animated header count.</li>
+            <li><strong>Blog</strong> &mdash; Article cards with image, title, date, excerpt.</li>
+            <li><strong>Search</strong> &mdash; Predictive search in the header; the results page has filters, shows products as cards and articles or pages as rows.</li>
+            <li><strong>Password</strong> &mdash; Pre-launch page with newsletter signup.</li>
+            <li><strong>Contact form</strong> &mdash; Built-in contact form.</li>
+            <li><strong>Custom liquid</strong> &mdash; Inject custom Liquid code anywhere.</li>
+          </ul>
+          <h3>Global Components</h3>
+          <ul>
+            <li><strong>Masthead header</strong> &mdash; Wordmark and icons above a ruled navigation strip. The wordmark row scrolls away and only the strip stays pinned.</li>
+            <li><strong>Mega menu</strong> &mdash; Full-width panel with optional featured images. Works with mouse, touch and keyboard.</li>
+            <li><strong>Breadcrumbs</strong> &mdash; Automatic breadcrumb navigation.</li>
+            <li><strong>Back-to-top button</strong> &mdash; Smooth scroll to top.</li>
+            <li><strong>Product badges</strong> &mdash; Automatic Sale and Sold out labels.</li>
+            <li><strong>Image rollover</strong> &mdash; Second image on hover in grids.</li>
+            <li><strong>Quick buy</strong> &mdash; A bar slides up from the image edge on hover and is always visible on touch screens.</li>
+            <li><strong>Stock counter</strong> &mdash; Low inventory warnings.</li>
+            <li><strong>Back-in-stock alert</strong> &mdash; Email signup for sold-out products.</li>
+            <li><strong>Cross-selling</strong> &mdash; Recommended and complementary products.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec" id="announcement-slideshow" data-group="Roaster sections" open>
+        <summary><h2>Announcement bar &amp; slideshow</h2></summary>
+        <div class="sec-body">
+          <p>The announcement bar has <code>text</code>, <code>link_url</code>, <code>link_text</code>, <code>color_background</code> and <code>color_text</code>. The slideshow has <code>overlay_opacity</code> (default 40) and <code>autoplay_speed</code> (default 5 s); each slide has <code>image</code>, <code>subheading</code>, <code>heading</code>, <code>text</code>, <code>text_alignment</code> (default center), <code>button_text</code> and <code>button_url</code>.</p>
+          <div class="code"><span class="lang">JSON</span><button type="button" class="copy">Copy</button><pre><code>{
+  "type": "slideshow",
+  "settings": { "overlay_opacity": 40, "autoplay_speed": 5 },
+  "blocks": {
+    "slide_1": { "type": "slide", "settings": { "heading": "Fresh roasted, shipped Thursday", "text_alignment": "center", "button_text": "Shop now" } }
+  }
+}</code></pre></div>
+        </div>
+      </details>
+
+      <!-- ============ FLAVOR PROFILES ============ -->
+      <details class="sec" id="flavor-profiles" data-group="Roaster sections" open>
+        <summary><h2>Flavor profiles</h2></summary>
+        <div class="sec-body">
+          <p>Cards with tasting notes and a roast-level bar. Section settings: <code>subheading</code>, <code>heading</code>. Each <code>profile</code> block has <code>image</code>, <code>region</code>, <code>name</code>, <code>tasting_notes</code>, <code>roast_level</code> (10&ndash;100%, step 10, default 30), <code>button_text</code> and <code>button_url</code>.</p>
+          <div class="code"><span class="lang">JSON</span><button type="button" class="copy">Copy</button><pre><code>{
+  "type": "profile",
+  "settings": {
+    "region": "Ethiopia, Guji",
+    "name": "Guji Natural",
+    "tasting_notes": "Blueberry, jasmine, honey",
+    "roast_level": 30
+  }
+}</code></pre></div>
+          <details class="sandbox" open data-sb="flavor">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap"><div class="sb">
+              <div class="ctl">
+                <label>Roast level <output data-o="lvl" data-u="%"></output><input type="range" data-k="lvl" min="10" max="100" step="10" value="30"></label>
+                <label>Name<input type="text" data-k="name" value="Guji Natural"></label>
+                <label>Region<input type="text" data-k="region" value="Ethiopia, Guji"></label>
+                <label>Tasting notes (comma separated)<input type="text" data-k="notes" value="Blueberry, jasmine, honey"></label>
+              </div>
+              <div class="pv" data-pv>
+                <article class="fcard"><div class="ph"><div class="bag"></div></div><p class="label" data-region></p><h3 style="font-size:1.6rem;margin:.1rem 0" data-name></h3><div class="roast" role="img" aria-label="Roast level"><i data-fill></i></div><p style="font-size:.75rem;letter-spacing:.14em;text-transform:uppercase" data-rlabel></p><ul class="notes" data-notes></ul></article>
+              </div>
+            </div>
+            <div class="vals"><div class="code"><span class="lang">Block settings</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div></div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ BREWING GUIDE ============ -->
+      <details class="sec" id="brewing-guide" data-group="Roaster sections" open>
+        <summary><h2>Brewing guide</h2></summary>
+        <div class="sec-body">
+          <p>Numbered steps with images. Numerals (01, 02&hellip;) sit over a rule and the columns climb in a staggered offset on wide screens. Section settings: <code>subheading</code>, <code>heading</code>, <code>intro</code>. Each <code>step</code> block has <code>image</code>, <code>title</code>, <code>text</code> and <code>detail</code>.</p>
+          <div class="code"><span class="lang">JSON</span><button type="button" class="copy">Copy</button><pre><code>{
+  "type": "step",
+  "settings": { "title": "Rinse the filter", "text": "Wet the paper to remove papery taste.", "detail": "30 s" }
+}</code></pre></div>
+          <details class="sandbox" open data-sb="brew">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap"><div class="sb">
+              <div class="ctl">
+                <div class="btnrow"><button type="button" class="cbtn" data-add>Add step</button><button type="button" class="cbtn" data-remove>Remove last</button></div>
+                <p style="font-weight:400" data-cap></p>
+                <div data-inputs style="display:flex;flex-direction:column;gap:.5rem"></div>
+              </div>
+              <div class="pv" data-pv><div class="steps"><ol data-steps></ol></div></div>
+            </div>
+            <div class="vals"><div class="code"><span class="lang">Blocks</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div></div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ ORIGIN STORY ============ -->
+      <details class="sec" id="origin-story" data-group="Roaster sections" open>
+        <summary><h2>Origin story</h2></summary>
+        <div class="sec-body">
+          <p>Two uneven columns with a region badge and label-and-value detail rows (up to 6 <code>detail</code> blocks). Settings: <code>image</code>, <code>image_position</code> (<code>left</code> or <code>right</code>, default left), <code>region_label</code>, <code>subheading</code>, <code>heading</code>, <code>text</code>, <code>button_text</code>, <code>button_url</code>.</p>
+          <div class="code"><span class="lang">JSON</span><button type="button" class="copy">Copy</button><pre><code>{
+  "type": "origin-story",
+  "settings": { "image_position": "left", "region_label": "Guji, Ethiopia" },
+  "blocks": { "d1": { "type": "detail", "settings": { "label": "Altitude", "value": "1,950 m" } } }
+}</code></pre></div>
+          <details class="sandbox" open data-sb="origin">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap"><div class="sb">
+              <div class="ctl">
+                <fieldset><legend>Image position</legend><label class="row"><input type="radio" name="og-pos" data-k="pos" value="left" checked> Left</label><label class="row"><input type="radio" name="og-pos" data-k="pos" value="right"> Right</label></fieldset>
+                <label>Region badge text<input type="text" data-k="badge" value="Guji, Ethiopia"></label>
+              </div>
+              <div class="pv" data-pv>
+                <div class="og" data-og><div class="og-img"><div class="ph"><div class="bag"></div></div></div>
+                  <div><span class="badge" data-badge></span><p class="label">Where it starts</p><h3 style="font-size:1.9rem;margin:.2rem 0 .5rem">Grown above the clouds</h3><p>Smallholders in Guji pick ripe cherries by hand and dry them on raised beds for three weeks.</p><dl><div><dt>Altitude</dt><dd>1,950 m</dd></div><div><dt>Process</dt><dd>Natural</dd></div><div><dt>Harvest</dt><dd>Nov&ndash;Feb</dd></div></dl></div></div>
+              </div>
+            </div>
+            <div class="vals"><div class="code"><span class="lang">Section settings</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div></div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ MOTION ============ -->
+      <details class="sec" id="motion" data-group="Motion" open>
+        <summary><h2>Motion</h2></summary>
+        <div class="sec-body">
+          <p>Scroll reveals and hover motion are CSS-driven and use one easing, <code>cubic-bezier(0.16, 1, 0.3, 1)</code> (a fast start that settles softly). Everything switches off under <code>prefers-reduced-motion</code>.</p>
+          <div class="code"><span class="lang">CSS</span><button type="button" class="copy">Copy</button><pre><code>.reveal { opacity: 0; transform: translateY(24px);
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }</code></pre></div>
+          <details class="sandbox" open data-sb="motion">
+            <summary><span>Try it &mdash; sandbox</span></summary>
+            <div class="sb-wrap"><div class="sb">
+              <div class="ctl">
+                <label>Duration <output data-o="dur" data-u="ms"></output><input type="range" data-k="dur" min="200" max="1200" step="50" value="700"></label>
+                <label>Stagger <output data-o="stg" data-u="ms"></output><input type="range" data-k="stg" min="0" max="200" step="10" value="80"></label>
+                <label>Travel <output data-o="trv" data-u="px"></output><input type="range" data-k="trv" min="0" max="48" step="2" value="24"></label>
+                <label class="row"><input type="checkbox" data-k="rm"> Reduced motion (disables movement)</label>
+                <button type="button" class="cbtn" data-replay>Replay</button>
+              </div>
+              <div class="pv" data-pv><div class="mgrid" data-mgrid></div></div>
+            </div>
+            <div class="vals"><div class="code"><span class="lang">Values</span><button type="button" class="copy">Copy</button><pre><code data-out></code></pre></div></div></div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ PERFORMANCE ============ -->
+      <details class="sec" id="performance" data-group="Quality" open>
+        <summary><h2>Performance</h2></summary>
+        <div class="sec-body">
+          <ul>
+            <li>No JavaScript libraries or frameworks bundled</li>
+            <li>Critical CSS loaded with <code>preload</code></li>
+            <li>Lazy loading on all below-fold images</li>
+            <li>Fluid typography &mdash; no JavaScript resize handlers</li>
+            <li>Minimal DOM &mdash; clean, semantic markup</li>
+            <li>Scroll reveals and hover motion are CSS-driven and switch off with the reduced-motion setting</li>
+            <li>Mobile Lighthouse (headless Chrome, Dec 2026): performance 61&ndash;79, accessibility 95&ndash;98</li>
+          </ul>
+          <div class="tblwrap"><table class="tbl"><thead><tr><th>Page</th><th>Mobile performance</th></tr></thead><tbody><tr><td>Home</td><td>61</td></tr><tr><td>Collection</td><td>78</td></tr><tr><td>Product</td><td>79</td></tr></tbody></table></div>
+        </div>
+      </details>
+
+      <details class="sec" id="accessibility" data-group="Quality" open>
+        <summary><h2>Accessibility</h2></summary>
+        <div class="sec-body">
+          <ul>
+            <li>Keyboard operable menus, mega menus, cart drawer and popup, with visible focus rings</li>
+            <li>Muted text keeps a 4.5:1 contrast ratio (foreground at 70% opacity)</li>
+            <li>The popup never takes focus until the visitor has interacted, and Esc closes it</li>
+            <li>All motion respects <code>prefers-reduced-motion</code></li>
+            <li>Use the <a href="#colors">Colors sandbox</a> to check your own palette against WCAG AA before you save it</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec" id="faq" data-group="Quality" open>
+        <summary><h2>FAQ</h2></summary>
+        <div class="sec-body">
+          <h3>Is Steep only for coffee shops?</h3>
+          <p>No. Its warm, artisan aesthetic works for bakeries, specialty food, craft spirits, and any store wanting a premium, earthy feel.</p>
+          <h3>Can I make Steep look darker?</h3>
+          <p>Yes. All colors are customizable via CSS custom properties.</p>
+          <h3>Does Steep work with Shopify Markets?</h3>
+          <p>Yes. Country/currency and language selectors are built in. Steep ships in English; add other languages from the theme editor's language settings.</p>
+          <h3>Is Steep based on Dawn?</h3>
+          <p>No. Built on the Skeleton base theme &mdash; original code, no Dawn dependencies.</p>
+          <h3>How do I get support?</h3>
+          <p>Visit our <a href="/marsathemes/support/">support page</a>. We respond within 24 hours on business days.</p>
+        </div>
+      </details>
+
+      <details class="sec" id="support" data-group="Quality" open>
+        <summary><h2>Support</h2></summary>
+        <div class="sec-body">
+          <p>Need a hand? Visit the <a href="/marsathemes/support/">support page</a>. We respond within 24 hours on business days.</p>
+        </div>
+      </details>
+    </main>
+  </div>
+  <div class="scrim" id="scrim"></div>
   <footer class="footer">&copy; 2026 Marsa Themes. All rights reserved.</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem('steep-docs:' + k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem('steep-docs:' + k, v); } catch (e) {} }
+  };
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var wide = window.matchMedia('(min-width: 900px)');
+  function json(k, d) { try { return JSON.parse(store.get(k)) || d; } catch (e) { return d; } }
+
+  /* ---------- collapsible sections + persisted state ---------- */
+  var openMap = json('open', {});
+  function keyOf(d) { return d.classList.contains('sandbox') ? d.closest('.sec').id + ':sb' : d.id; }
+  var allDetails = $$('details.sec, details.sandbox');
+  allDetails.forEach(function (d) {
+    if (openMap[keyOf(d)] === false) d.removeAttribute('open');
+    d.addEventListener('toggle', function () { openMap[keyOf(d)] = d.open; store.set('open', JSON.stringify(openMap)); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    var open = b.dataset.act === 'expand';
+    $$('details.sec').forEach(function (d) { d.open = open; });
+    if (open) $$('details.sandbox').forEach(function (d) { d.open = true; });
+  });
+  function reveal(id) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    for (var p = el; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+    el.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
+    return true;
+  }
+
+  /* ---------- sidebar ---------- */
+  var secs = $$('details.sec');
+  var nav = $('#sideNav'), side = $('#side'), tog = $('#navToggle');
+  var groups = [], gmap = {};
+  secs.forEach(function (s) {
+    var g = s.dataset.group;
+    if (!gmap[g]) { gmap[g] = { name: g, items: [] }; groups.push(gmap[g]); }
+    gmap[g].items.push({ id: s.id, title: $('h2', s).textContent });
+  });
+  var gState = json('groups', {});
+  var links = {};
+  groups.forEach(function (g, i) {
+    var wrap = document.createElement('div'); wrap.className = 'grp';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'grp-btn';
+    var lid = 'grp-' + i;
+    btn.setAttribute('aria-controls', lid); btn.textContent = g.name;
+    var ul = document.createElement('ul'); ul.id = lid; ul.className = 'grp-list';
+    g.items.forEach(function (it) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + it.id; a.textContent = it.title; li.appendChild(a); ul.appendChild(li); links[it.id] = a;
+    });
+    function set(open) { btn.setAttribute('aria-expanded', open); ul.hidden = !open; }
+    set(gState[g.name] !== false);
+    btn.addEventListener('click', function () {
+      var o = btn.getAttribute('aria-expanded') !== 'true'; set(o); gState[g.name] = o; store.set('groups', JSON.stringify(gState));
+    });
+    g.btn = btn; wrap.appendChild(btn); wrap.appendChild(ul); nav.appendChild(wrap);
+  });
+  nav.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    e.preventDefault();
+    var id = a.getAttribute('href').slice(1);
+    reveal(id);
+    try { history.replaceState(null, '', '#' + id); } catch (er) {}
+    if (!wide.matches) setNav(false);
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.docs a[href^="#"]');
+    if (!a || a.getAttribute('href') === '#' || a.closest('.pv')) return;
+    if (reveal(a.getAttribute('href').slice(1))) e.preventDefault();
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest('.pv a')) e.preventDefault(); });
+
+  var collapsedDesk = store.get('nav') === 'closed';
+  function setNav(open, fromUser) {
+    side.dataset.open = open;
+    tog.setAttribute('aria-expanded', open);
+    if (wide.matches) { document.body.classList.toggle('nav-collapsed', !open); document.body.classList.remove('nav-open'); if (fromUser) store.set('nav', open ? 'open' : 'closed'); }
+    else { document.body.classList.toggle('nav-open', open); document.body.classList.remove('nav-collapsed'); }
+  }
+  function initNav() { setNav(wide.matches ? !collapsedDesk : false); }
+  tog.addEventListener('click', function () {
+    var open = side.dataset.open !== 'true';
+    if (wide.matches) collapsedDesk = !open;
+    setNav(open, true);
+    if (open && !wide.matches) { var f = $('a, button', side); if (f) f.focus(); }
+  });
+  $('#scrim').addEventListener('click', function () { setNav(false); tog.focus(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !wide.matches && side.dataset.open === 'true') { setNav(false); tog.focus(); }
+  });
+  (wide.addEventListener ? wide.addEventListener('change', initNav) : wide.addListener(initNav));
+  initNav();
+
+  /* ---------- scrollspy ---------- */
+  var ticking = false, curId = null;
+  function spy() {
+    ticking = false;
+    var cur = secs[0];
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= 120) cur = s; });
+    if (cur.id === curId) return;
+    curId = cur.id;
+    Object.keys(links).forEach(function (id) { if (id === curId) links[id].setAttribute('aria-current', 'location'); else links[id].removeAttribute('aria-current'); });
+    groups.forEach(function (g) { g.btn.classList.toggle('is-current', g.items.some(function (i) { return i.id === curId; })); });
+    var a = links[curId];
+    if (a && side.scrollHeight > side.clientHeight && a.offsetParent) {
+      var t = a.getBoundingClientRect().top - side.getBoundingClientRect().top;
+      if (t < 40 || t > side.clientHeight - 60) side.scrollTop += t - side.clientHeight / 2;
+    }
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener('resize', spy);
+
+  /* ---------- copy buttons ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.copy'); if (!b) return;
+    var text = b.parentElement.querySelector('code').textContent;
+    function done(ok) { b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector('code'));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      var ok = false; try { ok = document.execCommand('copy'); } catch (er) {} done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback); else fallback();
+  });
+
+  /* ---------- sandbox helpers ---------- */
+  function ctl(root, k) { return $('[data-k="' + k + '"]', root); }
+  function val(root, k) {
+    var els = $$('[data-k="' + k + '"]', root); if (!els.length) return undefined;
+    var f = els[0];
+    if (f.type === 'radio') { var c = els.filter(function (x) { return x.checked; })[0]; return c ? c.value : ''; }
+    if (f.type === 'checkbox') return els.length > 1 ? els.filter(function (x) { return x.checked; }).map(function (x) { return x.value; }) : f.checked;
+    return f.value;
+  }
+  function bind(root, render) {
+    function run() {
+      $$('output[data-o]', root).forEach(function (o) { o.textContent = (o.dataset.p || '') + val(root, o.dataset.o) + (o.dataset.u || ''); });
+      render();
+    }
+    root.addEventListener('input', run); root.addEventListener('change', run); run();
+  }
+  function out(root, text) { var o = $('[data-out]', root); if (o) o.textContent = text; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function money(n) { return '$' + n.toFixed(2); }
+  function playAnim(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+  var SB = {};
+
+  /* ----- Colors ----- */
+  SB.colors = function (root) {
+    var defs = [['bg', 'Background', 'color_background', '--c-bg'], ['fg', 'Foreground', 'color_foreground', '--c-fg'], ['ac', 'Accent', 'color_accent', '--c-ac'], ['bd', 'Border', 'color_border', '--c-bd'], ['sf', 'Surface', 'color_surface', '--c-sf'], ['sale', 'Sale', 'color_sale', '--c-sale'], ['sold', 'Sold out', 'color_sold_out', '--c-sold']];
+    var P = {
+      default: { bg: '#FAF6F1', fg: '#2C1810', ac: '#9A5A28', bd: '#E8DDD0', sf: '#F2EBE3', sale: '#C0392B', sold: '#6E6A64' },
+      dark: { bg: '#1A1209', fg: '#F2EBE3', ac: '#D4894A', bd: '#3A2A1C', sf: '#261A10', sale: '#CC4B3C', sold: '#6E6A64' },
+      matcha: { bg: '#F4F6EC', fg: '#1F2A17', ac: '#4A6A2A', bd: '#D9E0C8', sf: '#E9EEDA', sale: '#B3341F', sold: '#5F645A' }
+    };
+    var pv = $('[data-pv]', root), rows = $('[data-rows]', root), cur = {};
+    defs.forEach(function (d) {
+      var r = document.createElement('div'); r.className = 'cp';
+      r.innerHTML = '<label for="cc-' + d[0] + '">' + d[1] + '</label><input type="color" id="cc-' + d[0] + '" data-c="' + d[0] + '"><input type="text" maxlength="7" spellcheck="false" aria-label="' + d[1] + ' hex" data-h="' + d[0] + '">';
+      rows.appendChild(r);
+    });
+    function apply(p) { Object.keys(p).forEach(function (k) { cur[k] = p[k]; }); render(); }
+    function lum(h) { var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+    function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+    function mix(a, b, t) { var o = '#'; for (var i = 1; i < 7; i += 2) { var v = Math.round(parseInt(a.substr(i, 2), 16) * t + parseInt(b.substr(i, 2), 16) * (1 - t)); o += ('0' + v.toString(16)).slice(-2); } return o; }
+    function render() {
+      defs.forEach(function (d) {
+        pv.style.setProperty(d[3], cur[d[0]]);
+        $('[data-c="' + d[0] + '"]', root).value = cur[d[0]];
+        var h = $('[data-h="' + d[0] + '"]', root); if (document.activeElement !== h) h.value = cur[d[0]].toUpperCase();
+      });
+      var pairs = [['Foreground on Background (body text)', cur.fg, cur.bg], ['Background on Accent (button text)', cur.bg, cur.ac], ['Accent on Background (links)', cur.ac, cur.bg], ['Foreground on Surface (cards, inputs)', cur.fg, cur.sf], ['Sale on Background (sale price)', cur.sale, cur.bg], ['White on Sale (badge text)', '#FFFFFF', cur.sale], ['White on Sold out (badge text)', '#FFFFFF', cur.sold], ['Muted text, 70% foreground on Background', mix(cur.fg, cur.bg, 0.7), cur.bg]];
+      $('[data-contrast]', root).innerHTML = pairs.map(function (p) { var r = ratio(p[1], p[2]); return '<tr><td>' + p[0] + '</td><td>' + r.toFixed(2) + ':1</td><td class="' + (r >= 4.5 ? 'pass' : 'fail') + '">' + (r >= 4.5 ? 'Pass' : 'Fail') + '</td></tr>'; }).join('');
+      out(root, defs.map(function (d) { return d[2] + ': ' + cur[d[0]].toUpperCase(); }).join('\n'));
+    }
+    root.addEventListener('input', function (e) {
+      var c = e.target.dataset.c, h = e.target.dataset.h;
+      if (c) { cur[c] = e.target.value; render(); }
+      if (h) { var ok = /^#[0-9a-f]{6}$/i.test(e.target.value); e.target.setAttribute('aria-invalid', !ok); if (ok) { cur[h] = e.target.value.toUpperCase(); render(); } }
+    });
+    $$('[data-preset]', root).forEach(function (b) { b.addEventListener('click', function () { apply(P[b.dataset.preset]); $$('[data-h]', root).forEach(function (i) { i.setAttribute('aria-invalid', 'false'); i.value = cur[i.dataset.h].toUpperCase(); }); }); });
+    apply(P.default);
+  };
+
+  /* ----- Typography ----- */
+  SB.typography = function (root) {
+    var pv = $('[data-pv]', root);
+    var fb = { 'Fraunces': 'Georgia, serif', 'Playfair Display': 'Georgia, serif', 'DM Serif Display': 'Georgia, serif', 'Lora': 'Georgia, serif', 'Archivo': 'system-ui, sans-serif', 'Inter': 'system-ui, sans-serif', 'Source Sans 3': 'system-ui, sans-serif', 'DM Sans': 'system-ui, sans-serif' };
+    bind(root, function () {
+      var hf = val(root, 'hf'), bf = val(root, 'bf'), t = val(root, 'trk'), l = val(root, 'lead'), s = val(root, 'size');
+      pv.style.setProperty('--f-h', '"' + hf + '", ' + fb[hf]); pv.style.setProperty('--f-b', '"' + bf + '", ' + fb[bf]);
+      pv.style.setProperty('--trk', t + 'em'); pv.style.setProperty('--lead', l); pv.style.fontSize = s + 'px';
+      $('[data-body]', root).style.fontSize = s + 'px';
+      out(root, 'type_heading_font: ' + hf + '\ntype_body_font: ' + bf + '\n--tracking-display: ' + t + 'em;\n--leading-display: ' + l + ';\n--text-base: ' + s + 'px;');
+    });
+  };
+
+  /* ----- Buttons ----- */
+  SB.buttons = function (root) {
+    var pv = $('[data-pv]', root);
+    bind(root, function () {
+      var r = val(root, 'rad'), st = val(root, 'state');
+      pv.style.setProperty('--r-btn', r + 'px');
+      $$('[data-b]', root).forEach(function (b) { b.classList.remove('is-hover', 'is-active', 'is-focus'); if (st !== 'default') b.classList.add('is-' + st); });
+      $('[data-note]', root).textContent = 'State: ' + st + (st === 'active' ? ' (translateY(1px) scale(.985))' : '');
+      out(root, 'button_corner_radius: ' + r);
+    });
+  };
+
+  /* ----- Header ----- */
+  SB.header = function (root) {
+    var wrap = $('[data-wrap]', root), hd = $('[data-hd]', root), nw = $('[data-navwrap]', root), megas = $$('.mega', root);
+    var btns = $$('.mb', root), drawer = $('[data-drawer]', root), scrim = $('[data-scrim]', root), burger = $('[data-burger]', root);
+    var pinned = false, cnt = 2, lastBtn = null;
+    function openMega(btn) {
+      closeMega(true);
+      btn.setAttribute('aria-expanded', 'true'); $('#' + btn.getAttribute('aria-controls'), root).hidden = false; lastBtn = btn; syncFeat();
+    }
+    function closeMega(keep) {
+      btns.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); megas.forEach(function (m) { m.hidden = true; });
+      if (!keep) pinned = false;
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var isOpen = b.getAttribute('aria-expanded') === 'true';
+        if (isOpen && !pinned) { pinned = true; return; }
+        if (isOpen) closeMega(); else { openMega(b); pinned = true; }
+      });
+      b.parentElement.addEventListener('mouseenter', function () { if (wrap.classList.contains('is-mobile') || pinned) return; openMega(b); });
+    });
+    nw.addEventListener('mouseleave', function () { if (!pinned) closeMega(); });
+    document.addEventListener('click', function (e) { if (!nw.contains(e.target) && btns.some(function (b) { return b.getAttribute('aria-expanded') === 'true'; })) closeMega(); });
+    function closeDrawer() { drawer.hidden = true; scrim.hidden = true; burger.setAttribute('aria-expanded', 'false'); }
+    burger.addEventListener('click', function () { drawer.hidden = false; scrim.hidden = false; burger.setAttribute('aria-expanded', 'true'); $('[data-dclose]', root).focus(); });
+    $('[data-dclose]', root).addEventListener('click', function () { closeDrawer(); burger.focus(); });
+    scrim.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!drawer.hidden) { closeDrawer(); burger.focus(); }
+      if (btns.some(function (b) { return b.getAttribute('aria-expanded') === 'true'; })) { closeMega(); if (lastBtn) lastBtn.focus(); }
+    });
+    function syncFeat() { $$('[data-feat]', root).forEach(function (f) { f.hidden = !val(root, 'feat'); }); }
+    $$('[data-cnt]', root).forEach(function (b) { b.addEventListener('click', function () { cnt = Math.max(0, Math.min(99, cnt + Number(b.dataset.cnt))); draw(); playAnim($('[data-cnt-badge]', root), 'bump'); }); });
+    function draw() { var bd = $('[data-cnt-badge]', root); bd.textContent = cnt; bd.hidden = cnt === 0; $('[data-cntout]', root).textContent = cnt; }
+    bind(root, function () {
+      var mob = val(root, 'w') === 'mobile';
+      wrap.classList.toggle('is-mobile', mob); if (!mob) closeDrawer(); else closeMega();
+      hd.classList.toggle('is-scrolled', !!val(root, 'scroll')); syncFeat(); draw();
+      out(root, 'width: ' + (mob ? 'mobile' : 'desktop') + '\nwordmark row: ' + (val(root, 'scroll') ? 'collapsed (strip pinned)' : 'visible') + '\nmega menu image: ' + (val(root, 'feat') ? 'set' : 'none') + '\ncart count: ' + cnt + '\nlogo_max_width: 40\nmenu: main-menu');
+    });
+  };
+
+  /* ----- Product card ----- */
+  SB.card = function (root) {
+    var card = $('[data-card]', root), qb = $('[data-qb]', root), bd = $('[data-badge]', root);
+    bind(root, function () {
+      var badge = val(root, 'badge'), price = val(root, 'price');
+      $('[data-type]', root).hidden = !val(root, 'type');
+      $('[data-title]', root).textContent = val(root, 'title') === 'long' ? 'Ethiopia Guji Natural Single Origin Light Roast Whole Bean Reserve Lot' : 'Guji Natural';
+      $('[data-price]', root).innerHTML = price === 'from' ? 'From $19.00' : price === 'sale' ? '<s>$24.00</s><span class="sale">$19.00</span>' : '$19.00';
+      bd.hidden = badge === 'none'; bd.className = 'badge' + (badge === 'sale' ? ' badge--sale' : badge === 'sold' ? ' badge--sold' : ''); bd.textContent = badge === 'sale' ? 'Sale' : 'Sold out';
+      qb.hidden = badge === 'sold';
+      card.classList.toggle('force-hover', val(root, 'hover')); card.classList.toggle('touch', val(root, 'touch'));
+      out(root, 'badge: ' + badge + '\nprice: ' + price + '\nquick buy: ' + (badge === 'sold' ? 'hidden (sold out)' : 'shown') + '\ntouch device: ' + val(root, 'touch'));
+    });
+  };
+
+  /* ----- Cart ----- */
+  SB.cart = function (root) {
+    var prods = [{ id: 1, t: 'Guji Natural', p: 18, c: '#7B4A2A,#3B2314' }, { id: 2, t: 'Huila Washed', p: 16, c: '#5B6B4A,#28321F' }, { id: 3, t: 'Ceremonial Matcha', p: 24, c: '#6F8F3A,#2F4A1A' }];
+    var lines = [], pv = $('[data-pv]', root), cnt = $('[data-cnt]', root), prevFocus = null;
+    function bag(p) { var c = p.c.split(','); return '<div class="ph"><div class="bag" style="--b1:' + c[0] + ';--b2:' + c[1] + '"></div></div>'; }
+    $('[data-shop]', root).innerHTML = prods.map(function (p) { return '<div class="shop-item">' + bag(p) + '<div class="t">' + p.t + '<div style="font-family:var(--f-b);font-weight:400;font-size:.8125rem">' + money(p.p) + '</div></div><button type="button" class="btn btn--primary" data-addp="' + p.id + '">Add to cart</button></div>'; }).join('');
+    function open() { prevFocus = document.activeElement; pv.classList.add('is-open'); $('[data-cart-close]', root).focus(); }
+    function close() { pv.classList.remove('is-open'); if (prevFocus && prevFocus.focus) prevFocus.focus(); }
+    function total() { return lines.reduce(function (n, l) { return n + l.q; }, 0); }
+    function draw(bump) {
+      var n = total(), sub = lines.reduce(function (s, l) { return s + l.q * prods[l.id - 1].p; }, 0);
+      cnt.hidden = n === 0; cnt.textContent = n; if (bump) playAnim(cnt, 'bump');
+      $('[data-lines]', root).innerHTML = lines.length ? lines.map(function (l) { var p = prods[l.id - 1]; return '<div class="cd-line">' + bag(p) + '<div><div class="t">' + p.t + '</div><div class="qty"><button type="button" aria-label="Decrease quantity of ' + p.t + '" data-q="-1" data-id="' + l.id + '">&minus;</button><span>' + l.q + '</span><button type="button" aria-label="Increase quantity of ' + p.t + '" data-q="1" data-id="' + l.id + '">+</button></div></div><div style="text-align:right">' + money(l.q * p.p) + '<br><button type="button" class="link" data-rm="' + l.id + '" aria-label="Remove ' + p.t + '">Remove</button></div></div>'; }).join('') : '<p class="muted" style="padding:1rem 0">Your cart is empty.</p>';
+      $('[data-sub]', root).textContent = money(sub); $('[data-checkout]', root).disabled = !n;
+      out(root, 'cart_count: ' + n + '\nsubtotal: ' + money(sub) + '\nlines: ' + (lines.map(function (l) { return prods[l.id - 1].t + ' x' + l.q; }).join(', ') || 'none'));
+    }
+    root.addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.addp) { var id = Number(t.dataset.addp), l = lines.filter(function (x) { return x.id === id; })[0]; if (l) l.q++; else lines.push({ id: id, q: 1 }); draw(true); $('[data-live]', root).textContent = prods[id - 1].t + ' added to cart. ' + total() + ' items.'; }
+      else if (t.dataset.q) { var ln = lines.filter(function (x) { return x.id === Number(t.dataset.id); })[0]; ln.q += Number(t.dataset.q); if (ln.q < 1) lines.splice(lines.indexOf(ln), 1); draw(true); }
+      else if (t.dataset.rm) { lines = lines.filter(function (x) { return x.id !== Number(t.dataset.rm); }); draw(true); }
+      else if (t.hasAttribute('data-cart-open')) open();
+      else if (t.hasAttribute('data-cart-close')) close();
+      else if (t.hasAttribute('data-cart-reset')) { lines = []; cnt.hidden = true; draw(false); }
+    });
+    $('[data-cscrim]', root).addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pv.classList.contains('is-open')) close(); });
+    bind(root, function () { pv.classList.toggle('nomo', !!val(root, 'nomo')); });
+    draw(false);
+  };
+
+  /* ----- Featured product ----- */
+  SB.fp = function (root) {
+    var sizes = [['250g', 18], ['500g', 32], ['1kg', 56]], grinds = ['Whole Bean', 'French Press', 'Pour Over', 'Espresso'];
+    var st = { size: '250g', grind: 'Whole Bean', img: 0 };
+    var imgs = ['<div class="bag"></div>', '<div class="bag bag--side"></div>', '<div class="beans"></div>'], names = ['Bag front', 'Bag side', 'Beans'];
+    function avail(s, g) { return s !== '1kg' || g === 'Whole Bean'; }
+    function pills(el, name, items, key, ok) {
+      el.innerHTML = '<legend>' + el.firstChild.textContent + '</legend>' + items.map(function (it) {
+        return '<label><input type="radio" name="fp-' + name + '" value="' + it + '"' + (st[key] === it ? ' checked' : '') + (ok(it) ? '' : ' disabled') + '><span>' + it + (ok(it) ? '' : '<span class="sr-only"> (unavailable)</span>') + '</span></label>';
+      }).join('');
+    }
+    function draw() {
+      pills($('[data-size]', root), 'size', sizes.map(function (s) { return s[0]; }), 'size', function (s) { return avail(s, st.grind); });
+      pills($('[data-grind]', root), 'grind', grinds, 'grind', function (g) { return avail(st.size, g); });
+      var price = sizes.filter(function (s) { return s[0] === st.size; })[0][1];
+      $('[data-price]', root).textContent = money(price);
+      $('[data-main]', root).innerHTML = imgs[st.img];
+      $('[data-thumbs]', root).innerHTML = imgs.map(function (h, i) { return '<button type="button" aria-label="Show image: ' + names[i] + '" aria-pressed="' + (i === st.img) + '" data-th="' + i + '"><div class="ph">' + h + '</div></button>'; }).join('');
+      var low = st.size === '500g' && st.grind === 'Espresso';
+      $('[data-low]', root).textContent = low ? 'Only 3 left in stock' : '';
+      out(root, 'variant: ' + st.size + ' / ' + st.grind + '\nprice: ' + money(price) + '\navailable: true\ninventory: ' + (low ? 3 : 'plenty'));
+    }
+    root.addEventListener('change', function (e) { if (e.target.name === 'fp-size') st.size = e.target.value; else if (e.target.name === 'fp-grind') st.grind = e.target.value; else return; draw(); });
+    root.addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.th) { st.img = Number(t.dataset.th); draw(); }
+      else if (t.hasAttribute('data-add')) $('[data-msg]', root).textContent = 'Added Guji Natural, ' + st.size + ' / ' + st.grind + ' to cart.';
+    });
+    draw();
+  };
+
+  /* ----- Filters ----- */
+  SB.filters = function (root) {
+    var P = [['Guji Natural', 'Light', 19, 1], ['Huila Washed', 'Medium', 16, 1], ['Sumatra Mandheling', 'Dark', 17, 0], ['Yirgacheffe', 'Light', 22, 1], ['House Espresso', 'Dark', 15, 1], ['Kenya AA', 'Medium', 24, 1], ['Brazil Santos', 'Medium', 14, 0], ['Geisha Reserve', 'Light', 38, 1]];
+    bind(root, function () {
+      var r = val(root, 'r'), max = Number(val(root, 'max')), stock = val(root, 'stock'), sort = val(root, 'sort');
+      var list = P.filter(function (p) { return (!r.length || r.indexOf(p[1]) > -1) && p[2] <= max && (!stock || p[3]); });
+      if (sort === 'lo') list.sort(function (a, b) { return a[2] - b[2]; }); else if (sort === 'hi') list.sort(function (a, b) { return b[2] - a[2]; }); else if (sort === 'az') list.sort(function (a, b) { return a[0].localeCompare(b[0]); });
+      $('[data-count]', root).textContent = list.length + (list.length === 1 ? ' product' : ' products');
+      $('[data-grid]', root).innerHTML = list.length ? list.map(function (p, i) { return '<div><div class="ph">' + (p[3] ? '' : '<span class="badge badge--sold">Sold out</span>') + '<div class="bag" style="--b1:' + ['#7B4A2A', '#5B6B4A', '#6B3A2A'][i % 3] + '"></div></div><div class="pc-meta"><div class="pc-type">' + p[1] + ' roast</div><div class="pc-row"><span class="pc-title" style="font-size:.95rem">' + p[0] + '</span><span class="pc-price">' + money(p[2]) + '</span></div></div></div>'; }).join('') : '<p>No products match these filters.</p>';
+      out(root, '?' + [].concat(r.map(function (x) { return 'filter.p.m.roast=' + x; }), ['filter.v.price.lte=' + max], stock ? ['filter.v.availability=1'] : [], ['sort_by=' + { feat: 'manual', lo: 'price-ascending', hi: 'price-descending', az: 'title-ascending' }[sort]]).join('&'));
+    });
+  };
+
+  /* ----- Popup ----- */
+  SB.popup = function (root) {
+    var frame = $('[data-pv]', root), modal = $('[data-modal]', root), status = $('[data-status]', root), head = $('#pm-h', root);
+    var timer = null, abort = null, shown = false, prev = null, secs = 0;
+    function stop() { clearInterval(timer); timer = null; if (abort) abort.abort(); abort = null; }
+    function setS(t) { status.textContent = t; }
+    function openP() { stop(); prev = document.activeElement; modal.hidden = false; shown = true; try { sessionStorage.setItem('steep-popup', '1'); } catch (e) {} head.focus(); setS(val(root, 'mode') === 'old' ? 'Open (it stole focus and is now the LCP element)' : 'Open'); }
+    function closeP() { if (modal.hidden) return; modal.hidden = true; setS('Closed' + (val(root, 'once') ? ' (won\'t reopen this session)' : '')); if (prev && prev.focus) prev.focus(); }
+    function startTimer() {
+      secs = Number(val(root, 'delay')); setS('Opens in ' + secs + 's…');
+      timer = setInterval(function () { secs--; if (secs <= 0) openP(); else setS('Opens in ' + secs + 's…'); }, 1000);
+    }
+    function start() {
+      stop(); modal.hidden = true;
+      var was = shown; try { was = was || sessionStorage.getItem('steep-popup') === '1'; } catch (e) {}
+      if (val(root, 'once') && was) { setS('Already shown this session, will not open again'); return; }
+      if (val(root, 'mode') === 'old') { startTimer(); return; }
+      setS('Waiting for first interaction…');
+      abort = new AbortController();
+      var armFn = function () { if (abort) abort.abort(); abort = null; startTimer(); };
+      ['scroll', 'click', 'keydown'].forEach(function (ev) { frame.addEventListener(ev, armFn, { once: true, passive: true, signal: abort.signal }); });
+    }
+    function reset() { shown = false; try { sessionStorage.removeItem('steep-popup'); } catch (e) {} start(); }
+    $('[data-close]', root).addEventListener('click', closeP);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeP(); });
+    $('[data-reset]', root).addEventListener('click', reset);
+    var first = true;
+    bind(root, function () {
+      out(root, 'enabled: true\ndelay: ' + val(root, 'delay') + '\n// ' + (val(root, 'mode') === 'old' ? 'old: timer starts on page load' : 'theme: timer starts after first scroll/click/key press') + '\n// once per session: ' + val(root, 'once'));
+    });
+    root.addEventListener('change', function (e) { if (e.target.matches('[data-k="mode"],[data-k="delay"]')) reset(); });
+    reset();
+  };
+
+  /* ----- Flavor profiles ----- */
+  SB.flavor = function (root) {
+    bind(root, function () {
+      var l = Number(val(root, 'lvl')), name = val(root, 'name'), region = val(root, 'region'), notes = val(root, 'notes');
+      var lab = l <= 30 ? 'Light roast' : l <= 60 ? 'Medium roast' : 'Dark roast';
+      $('[data-fill]', root).style.width = l + '%'; $('[data-rlabel]', root).textContent = lab + ' (' + l + '%)';
+      $('[data-name]', root).textContent = name; $('[data-region]', root).textContent = region;
+      $('[data-notes]', root).innerHTML = notes.split(',').map(function (n) { return n.trim(); }).filter(Boolean).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
+      out(root, '"region": "' + region + '",\n"name": "' + name + '",\n"tasting_notes": "' + notes + '",\n"roast_level": ' + l);
+    });
+  };
+
+  /* ----- Brewing guide ----- */
+  SB.brew = function (root) {
+    var steps = ['Rinse the filter', 'Add the grounds', 'Bloom for 30 s', 'Pour in circles'];
+    function draw() {
+      var n = steps.length;
+      $('[data-steps]', root).innerHTML = steps.map(function (s, i) { return '<li style="--i:' + i + ';--n:' + n + ';animation-delay:' + (i * 60) + 'ms"><span class="num">' + ('0' + (i + 1)).slice(-2) + '</span><h4 style="font-size:1.05rem">' + esc(s) + '</h4></li>'; }).join('');
+      var box = $('[data-inputs]', root);
+      if (box.children.length !== n) box.innerHTML = steps.map(function (s, i) { return '<label>Step ' + (i + 1) + ' title<input type="text" data-i="' + i + '" value="' + esc(s) + '"></label>'; }).join('');
+      $('[data-add]', root).disabled = n >= 6; $('[data-remove]', root).disabled = n <= 1;
+      $('[data-cap]', root).textContent = n + ' of 6 steps';
+      out(root, steps.map(function (s, i) { return '{ "type": "step", "settings": { "title": "' + s + '" } }  // ' + ('0' + (i + 1)).slice(-2); }).join('\n'));
+    }
+    root.addEventListener('click', function (e) {
+      if (e.target.closest('[data-add]') && steps.length < 6) { steps.push('New step'); draw(); }
+      if (e.target.closest('[data-remove]') && steps.length > 1) { steps.pop(); draw(); }
+    });
+    root.addEventListener('input', function (e) {
+      if (e.target.dataset.i === undefined) return;
+      steps[Number(e.target.dataset.i)] = e.target.value;
+      $$('[data-steps] h4', root)[Number(e.target.dataset.i)].textContent = e.target.value;
+      out(root, steps.map(function (s, i) { return '{ "type": "step", "settings": { "title": "' + s + '" } }  // ' + ('0' + (i + 1)).slice(-2); }).join('\n'));
+    });
+    draw();
+  };
+
+  /* ----- Origin story ----- */
+  SB.origin = function (root) {
+    bind(root, function () {
+      var pos = val(root, 'pos'), b = val(root, 'badge');
+      $('[data-og]', root).classList.toggle('right', pos === 'right');
+      var bd = $('[data-badge]', root); bd.textContent = b; bd.hidden = !b.trim();
+      out(root, 'image_position: ' + pos + '\nregion_label: ' + b);
+    });
+  };
+
+  /* ----- Motion ----- */
+  SB.motion = function (root) {
+    var g = $('[data-mgrid]', root), pv = $('[data-pv]', root), names = ['Guji', 'Huila', 'Matcha', 'Santos', 'Kenya', 'Geisha'];
+    g.innerHTML = names.map(function (n, i) { return '<div class="mcard" style="--i:' + i + '"><div class="ph"><div class="bag" style="--b1:' + ['#7B4A2A', '#5B6B4A', '#6F8F3A', '#6B3A2A', '#8A5A2A', '#4A3A5A'][i] + '"></div></div><h4 style="font-size:1rem">' + n + '</h4></div>'; }).join('');
+    var cards = $$('.mcard', g);
+    function replay() { cards.forEach(function (c) { c.classList.add('pre'); }); void g.offsetWidth; requestAnimationFrame(function () { requestAnimationFrame(function () { cards.forEach(function (c) { c.classList.remove('pre'); }); }); }); }
+    $('[data-replay]', root).addEventListener('click', replay);
+    ctl(root, 'rm').checked = RM.matches;
+    bind(root, function () {
+      var rm = val(root, 'rm');
+      pv.style.setProperty('--dur', rm ? '0ms' : val(root, 'dur') + 'ms'); pv.style.setProperty('--stg', rm ? '0ms' : val(root, 'stg') + 'ms'); pv.style.setProperty('--trv', rm ? '0px' : val(root, 'trv') + 'px');
+      out(root, 'duration: ' + val(root, 'dur') + 'ms\nstagger: ' + val(root, 'stg') + 'ms\ntravel: ' + val(root, 'trv') + 'px\neasing: cubic-bezier(0.16, 1, 0.3, 1)\nreduced motion: ' + rm);
+    });
+    root.addEventListener('change', replay);
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); replay(); } }, { threshold: 0.3 }); io.observe(g); }
+  };
+
+  /* ---------- mount ---------- */
+  $$('[data-sb]').forEach(function (el) { if (SB[el.dataset.sb]) SB[el.dataset.sb](el); });
+
+  /* ---------- initial hash ---------- */
+  function fromHash() { if (location.hash.length > 1) setTimeout(function () { reveal(decodeURIComponent(location.hash.slice(1))); }, 0); }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+  spy();
+  window.__steepDocs = { ready: true };
+})();
+</script>
 </body>
 </html>
