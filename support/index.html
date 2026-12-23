@@ -22,26 +22,38 @@
 
     .wrap { max-width: 46rem; margin: 0 auto; padding: 1rem 2rem 4rem; }
 
-    .signin-note {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
-      border: 1px solid #e0e0e0; border-radius: 8px; background: #fff;
-      padding: 0.625rem 0.875rem; margin-bottom: 1rem;
-      font-size: 0.875rem; line-height: 1.45; color: #555;
+    .support-form { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 1.75rem; }
+    .support-form h2 { font-size: 1.125rem; margin-bottom: 0.25rem; }
+    .support-form .lead { color: #555; font-size: 0.9375rem; margin-bottom: 1.25rem; }
+    .field { margin-bottom: 1.1rem; }
+    .field label { display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .field .opt { font-weight: 400; color: #777; }
+    .field .hint { display: block; font-size: 0.8125rem; color: #666; margin-top: 0.25rem; }
+    .field input[type=text], .field input[type=email], .field input[type=url], .field select, .field textarea {
+      width: 100%; font: inherit; font-size: 1rem; color: #1a1a1a; background: #fff;
+      border: 1px solid #b9b9b9; border-radius: 6px; padding: 0.65rem 0.75rem; min-height: 2.75rem;
     }
-    .signin-note span { flex: 1 1 18rem; }
-    .signin-note strong { color: #1a1a1a; }
-    .btn-sm {
-      display: inline-flex; align-items: center; padding: 0 1.1rem; background: #1a1a1a; color: #fff;
-      font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
-      border-radius: 4px; white-space: nowrap; min-height: 2.5rem;
+    .field textarea { min-height: 9rem; resize: vertical; }
+    .field input[type=file] { width: 100%; font: inherit; font-size: 0.9375rem; padding: 0.5rem 0; }
+    .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible, .send:focus-visible {
+      outline: 2px solid #1a1a1a; outline-offset: 2px;
     }
-    .btn-sm:hover { background: #333; text-decoration: none; }
-    .btn-sm:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 3px; }
-
-    .form-frame {
-      width: 100%; min-height: 1200px; border: 1px solid #e0e0e0;
-      border-radius: 8px; background: #fff; display: block;
+    .field [aria-invalid=true] { border-color: #b3261e; }
+    .err { color: #b3261e; font-size: 0.8125rem; margin-top: 0.25rem; }
+    .row2 { display: grid; grid-template-columns: 1fr; gap: 0 1rem; }
+    @media (min-width: 40rem) { .row2 { grid-template-columns: 1fr 1fr; } }
+    .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .send {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.75rem;
+      background: #1a1a1a; color: #fff; border: 0; border-radius: 4px; cursor: pointer;
+      font: inherit; font-weight: 600; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.06em;
     }
+    .send:hover { background: #333; }
+    .send[disabled] { opacity: 0.6; cursor: progress; }
+    .status { margin-top: 1rem; font-size: 0.9375rem; }
+    .status.ok { border: 1px solid #1a7f37; background: #f0faf3; color: #14532d; padding: 0.9rem 1rem; border-radius: 6px; }
+    .status.bad { border: 1px solid #b3261e; background: #fdf3f2; color: #7a1a15; padding: 0.9rem 1rem; border-radius: 6px; }
+    .fine { font-size: 0.8125rem; color: #666; margin-top: 0.9rem; }
 
     .cards { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2.5rem; }
     @media (min-width: 40rem) { .cards { grid-template-columns: 1fr 1fr; } }
@@ -65,7 +77,6 @@
       .hero h1 { font-size: 1.75rem; }
       .nav { gap: 1rem; }
       .hero, .wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .signin-note { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -86,26 +97,136 @@
 
   <div class="wrap">
 
-    <!--
-      The form is embedded for visitors already signed in to Google. Google
-      refuses to render its sign-in page inside an iframe, so signed-out
-      visitors see an empty frame - the button below is their way through.
-    -->
-    <div class="signin-note">
-      <span>
-        <strong>Sign in to Google</strong> to attach screenshots and get a copy of
-        your request. Form below blank? Open it in a new tab.
-      </span>
-      <a class="btn-sm"
-         href="https://docs.google.com/forms/d/e/1FAIpQLSc5gYvgPstPbQi5E0AY9eSMenkVzjImxUVuShNEnH4N9hqf2g/viewform"
-         target="_blank" rel="noopener">Open in new tab</a>
-    </div>
+    <form class="support-form" id="support-form" novalidate>
+      <h2>Contact support</h2>
+      <p class="lead">Fill in the form and we reply within one business day. You receive an automatic copy by email as soon as you send it.</p>
 
-    <iframe
-      class="form-frame"
-      src="https://docs.google.com/forms/d/e/1FAIpQLSc5gYvgPstPbQi5E0AY9eSMenkVzjImxUVuShNEnH4N9hqf2g/viewform?embedded=true"
-      title="Marsa Themes support form"
-      loading="lazy">Loading the support form...</iframe>
+      <div class="row2">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="f-email">Email address</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="f-store">Store URL</label>
+          <input id="f-store" name="storeUrl" type="text" inputmode="url" autocomplete="url" placeholder="your-store.myshopify.com" required maxlength="300">
+          <span class="hint">Example: your-store.myshopify.com or www.your-shop.com</span>
+        </div>
+        <div class="field">
+          <label for="f-theme">Theme</label>
+          <select id="f-theme" name="theme" required>
+            <option>Steep</option>
+            <option>Balm</option>
+            <option>Burrow</option>
+            <option>Marigold</option>
+            <option>Umber</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-desc">What is the problem?</label>
+        <textarea id="f-desc" name="description" required maxlength="5000" aria-describedby="f-desc-hint"></textarea>
+        <span class="hint" id="f-desc-hint">What you expected, what happened instead, and which page it happens on.</span>
+      </div>
+
+      <div class="field">
+        <label for="f-files">Screenshots or files <span class="opt">(optional)</span></label>
+        <input id="f-files" name="files" type="file" multiple accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.log,.csv,.json,.zip,.mp4,.mov,.liquid" aria-describedby="f-files-hint">
+        <span class="hint" id="f-files-hint">Up to 3 files, 8 MB in total. Images, PDF, text, CSV, JSON, ZIP or short videos.</span>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label for="f-company">Company</label>
+        <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="send" type="submit" id="f-send">Send request</button>
+      <div class="status" id="f-status" role="status" aria-live="polite"></div>
+      <p class="fine">We only use your details to answer this request.</p>
+    </form>
+
+    <script>
+      (function () {
+        // Set after deploying support-form/Code.gs as a web app (see SETUP.md).
+        var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyqGU8e_CHh1R8ctS5SvV4WuXCsJ29ON1LB2mwbubJglbtWvkcia6ykUTSuK6FkB8c/exec';
+        var MAX_BYTES = 8 * 1024 * 1024, MAX_FILES = 3;
+        var form = document.getElementById('support-form');
+        var status = document.getElementById('f-status');
+        var send = document.getElementById('f-send');
+        var loadedAt = Date.now();
+
+        function setStatus(kind, text) {
+          status.className = 'status' + (kind ? ' ' + kind : '');
+          status.textContent = text || '';
+        }
+        function clearErrors() {
+          Array.prototype.forEach.call(form.querySelectorAll('.err'), function (n) { n.remove(); });
+          Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (n) { n.removeAttribute('aria-invalid'); });
+        }
+        function fail(el, msg) {
+          el.setAttribute('aria-invalid', 'true');
+          var p = document.createElement('p');
+          p.className = 'err'; p.textContent = msg;
+          el.parentNode.appendChild(p);
+        }
+        function toBase64(file) {
+          return new Promise(function (resolve, reject) {
+            var r = new FileReader();
+            r.onload = function () { resolve(String(r.result).split(',')[1] || ''); };
+            r.onerror = function () { reject(r.error); };
+            r.readAsDataURL(file);
+          });
+        }
+
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          clearErrors(); setStatus('', '');
+          var f = form.elements, bad = null;
+          function need(el, ok, msg) { if (!ok) { fail(el, msg); bad = bad || el; } }
+          need(f.name, f.name.value.trim().length > 0, 'Please enter your name.');
+          need(f.email, /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(f.email.value.trim()), 'Please enter a valid email address.');
+          need(f.storeUrl, /^(https?:\/\/)?[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(\/\S*)?$/i.test(f.storeUrl.value.trim()), 'Please enter your store URL, for example your-store.myshopify.com.');
+          need(f.description, f.description.value.trim().length >= 10, 'Please describe the problem in a few words.');
+          var files = Array.prototype.slice.call(f.files.files), total = 0;
+          files.forEach(function (x) { total += x.size; });
+          need(f.files, files.length <= MAX_FILES, 'You can attach up to ' + MAX_FILES + ' files.');
+          need(f.files, total <= MAX_BYTES, 'Files are too large. The total limit is 8 MB.');
+          if (bad) { bad.focus(); return; }
+          if (ENDPOINT.indexOf('PASTE_') === 0) { setStatus('bad', 'The form is not connected yet. Please try again later.'); return; }
+
+          send.disabled = true; setStatus('', 'Sending...');
+          Promise.all(files.map(function (x) {
+            return toBase64(x).then(function (data) { return { name: x.name, type: x.type || 'application/octet-stream', data: data }; });
+          })).then(function (encoded) {
+            return fetch(ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // keeps it a "simple" request: no CORS preflight
+              body: JSON.stringify({
+                name: f.name.value, email: f.email.value, storeUrl: f.storeUrl.value, theme: f.theme.value,
+                description: f.description.value, company: f.company.value, elapsed: Date.now() - loadedAt, files: encoded
+              })
+            });
+          }).then(function (res) { return res.json(); }).then(function (r) {
+            if (r && r.ok) {
+              form.reset();
+              setStatus('ok', 'Thank you. Your request was sent' + (r.ref && r.ref !== 'MT-IGNORED' ? ' (reference ' + r.ref + ')' : '') + '. A copy is on its way to your email, and we will reply within one business day.');
+            } else {
+              setStatus('bad', (r && r.error) || 'Something went wrong. Please try again.');
+            }
+          }).catch(function () {
+            setStatus('bad', 'We could not send your request. Check your connection and try again.');
+          }).then(function () { send.disabled = false; });
+        });
+      })();
+    </script>
 
     <div class="cards">
       <div class="card">
@@ -145,7 +266,7 @@
         <dd>Custom code, third-party apps, and design work outside the theme settings.</dd>
 
         <dt>Confirmation</dt>
-        <dd>You receive an automatic copy of your request by email as soon as it is submitted.</dd>
+        <dd>You receive an automatic reply with a copy of your request as soon as it is submitted.</dd>
       </dl>
     </div>
 
