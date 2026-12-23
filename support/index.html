@@ -42,6 +42,7 @@
     .err { color: #b3261e; font-size: 0.8125rem; margin-top: 0.25rem; }
     .row2 { display: grid; grid-template-columns: 1fr; gap: 0 1rem; }
     @media (min-width: 40rem) { .row2 { grid-template-columns: 1fr 1fr; } }
+    .captcha { min-height: 4.75rem; }
     .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
     .send {
       display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.75rem;
@@ -148,9 +149,11 @@
         <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
       </div>
 
+      <div class="field captcha"><div id="f-captcha"></div></div>
+
       <button class="send" type="submit" id="f-send">Send request</button>
       <div class="status" id="f-status" role="status" aria-live="polite"></div>
-      <p class="fine">We only use your details to answer this request.</p>
+      <p class="fine">We only use your details to answer this request. This form is protected by reCAPTCHA, and the Google <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms of Service</a> apply.</p>
     </form>
 
     <script>
@@ -162,6 +165,12 @@
         var status = document.getElementById('f-status');
         var send = document.getElementById('f-send');
         var loadedAt = Date.now();
+        var SITE_KEY = '6LdtDU8uAAAAALDri8uA5nrDX8DViBF4OUguLTyS'; // public key; the secret key lives only in the Apps Script properties
+        var captchaId = null;
+        // Called by Google's script once it has loaded (explicit render so the compact size fits phones).
+        window.mtCaptchaReady = function () {
+          captchaId = grecaptcha.render('f-captcha', { sitekey: SITE_KEY, size: window.innerWidth < 420 ? 'compact' : 'normal' });
+        };
 
         function setStatus(kind, text) {
           status.className = 'status' + (kind ? ' ' + kind : '');
@@ -199,6 +208,10 @@
           files.forEach(function (x) { total += x.size; });
           need(f.files, files.length <= MAX_FILES, 'You can attach up to ' + MAX_FILES + ' files.');
           need(f.files, total <= MAX_BYTES, 'Files are too large. The total limit is 8 MB.');
+          var token = (window.grecaptcha && captchaId !== null) ? grecaptcha.getResponse(captchaId) : '';
+          var box = document.getElementById('f-captcha');
+          if (captchaId === null) { need(box, false, 'The security check could not load. Turn off ad blockers, then reload the page.'); }
+          else { need(box, !!token, 'Please tick "I\'m not a robot".'); }
           if (bad) { bad.focus(); return; }
           if (ENDPOINT.indexOf('PASTE_') === 0) { setStatus('bad', 'The form is not connected yet. Please try again later.'); return; }
 
@@ -211,7 +224,7 @@
               headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // keeps it a "simple" request: no CORS preflight
               body: JSON.stringify({
                 name: f.name.value, email: f.email.value, storeUrl: f.storeUrl.value, theme: f.theme.value,
-                description: f.description.value, company: f.company.value, elapsed: Date.now() - loadedAt, files: encoded
+                description: f.description.value, company: f.company.value, captcha: token, elapsed: Date.now() - loadedAt, files: encoded
               })
             });
           }).then(function (res) { return res.json(); }).then(function (r) {
@@ -223,10 +236,14 @@
             }
           }).catch(function () {
             setStatus('bad', 'We could not send your request. Check your connection and try again.');
-          }).then(function () { send.disabled = false; });
+          }).then(function () {
+            send.disabled = false;
+            if (window.grecaptcha && captchaId !== null) grecaptcha.reset(captchaId); // each token works once
+          });
         });
       })();
     </script>
+    <script src="https://www.google.com/recaptcha/api.js?onload=mtCaptchaReady&render=explicit" async defer></script>
 
     <div class="cards">
       <div class="card">
