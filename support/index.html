@@ -99,7 +99,7 @@
 
     <form class="support-form" id="support-form" novalidate>
       <h2>Contact support</h2>
-      <p class="lead">Fill in the form and we reply within one business day. You receive an automatic copy by email as soon as you send it.</p>
+      <p class="lead">Fill in the form and we reply within one business day. You receive an automatic confirmation by email as soon as you send it.</p>
 
       <div class="row2">
         <div class="field">
@@ -217,7 +217,7 @@
           }).then(function (res) { return res.json(); }).then(function (r) {
             if (r && r.ok) {
               form.reset();
-              setStatus('ok', 'Thank you. Your request was sent' + (r.ref && r.ref !== 'MT-IGNORED' ? ' (reference ' + r.ref + ')' : '') + '. A copy is on its way to your email, and we will reply within one business day.');
+              setStatus('ok', 'Thank you. Your request was sent' + (r.ref && r.ref !== 'MT-IGNORED' ? ' (reference ' + r.ref + ')' : '') + '. A confirmation is on its way to your email, and we will reply within one business day.');
             } else {
               setStatus('bad', (r && r.error) || 'Something went wrong. Please try again.');
             }
@@ -266,7 +266,7 @@
         <dd>Custom code, third-party apps, and design work outside the theme settings.</dd>
 
         <dt>Confirmation</dt>
-        <dd>You receive an automatic reply with a copy of your request as soon as it is submitted.</dd>
+        <dd>You receive an automatic confirmation email with a reference number as soon as it is submitted.</dd>
       </dl>
     </div>
 
